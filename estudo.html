@@ -55,6 +55,10 @@
           if(meta.length) h+='<div class="meta">'+meta.join(" · ")+'</div>';
           if(r.chave) h+='<div class="meta"><b>Chave:</b> '+u.esc(r.chave)+'</div>';
           if(r.alerta) h+='<div class="meta"><b>Alerta:</b> '+u.esc(r.alerta)+'</div>';
+          if(r.respcent) h+='<div class="meta"><b>Resposta central:</b> '+u.esc(r.respcent)+'</div>';
+          if(r.df) h+='<div class="meta"><b>Definição:</b> '+u.esc(r.df)+'</div>';
+          if(r.nota) h+='<div class="meta"><b>Nota:</b> '+u.esc(r.nota)+'</div>';
+          if(r.task) h+='<div class="meta"><b>Tarefa:</b> '+u.esc(r.task)+'</div>';
           if(r._refs.length) h+=r._refs.map(function(x){return '<div class="passagem"><h3>✝️ '+u.esc(u.rotulo(x))+'</h3><div class="vers">'+x.vs.map(function(v){return '<sup>'+v+'</sup>'+u.esc(u.BIB[x.livro][x.cap-1][v-1])+" ";}).join("")+'</div></div>';}).join("");
           else h+='<div class="meta"><span class="aguarda">aguardando ref</span></div>';
           var rast=[["#CURSO",r.curso],["#LIVRO",r.livro],["#ANO",r.ano],["#TRIMESTRE",r.trimestre],["#LICAO",r.licao],["#PAGINA",r.pagina]].filter(function(x){return x[1]!==undefined&&x[1]!=="";}).map(function(x){return x[0]+" "+x[1];});

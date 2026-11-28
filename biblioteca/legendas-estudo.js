@@ -1,6 +1,6 @@
 // ============================================================
 // LEGENDAS DO ESTUDO — fonte central
-// Cada marcação usada nas anotações de estudo (#DIALOGOS, #?, #BIBLIA…)
+// Cada marcação usada nas anotações de estudo (#DL, #?, #BIBLIA…)
 // é definida AQUI. A página legendas.html lista estas marcações e
 // estudo.html usa a mesma lista para reconhecer o que vem nas notas.
 // Para criar uma legenda nova, é só acrescentar um item na lista.
@@ -9,14 +9,14 @@ window.legendasEstudo = [
   {
     id: "dialogos",
     forma: "etiqueta",
-    marca: "#DIALOGOS",
-    nome: "Diálogos",
+    marca: "#DL",
+    nome: "Diálogos (#DL)", apelidos: ["#DIALOGOS"],
     tipo: "Seção",
     emoji: "💬",
     status: "em uso",
     desc: "Abre uma sequência de perguntas e respostas. Tudo o que vem depois, até a próxima seção, faz parte do diálogo: cada #? é uma pergunta, e os blocos logo abaixo dela são a resposta.",
-    sintaxe: "#DIALOGOS",
-    exemplo: "#DIALOGOS\n\n#? - PORQUE SOFREMOS?\n#BIBLIA\n..."
+    sintaxe: "#DL",
+    exemplo: "#DL\n\n#? - PORQUE SOFREMOS?\n#BIBLIA\n..."
   },
   {
     id: "pergunta",
@@ -118,5 +118,29 @@ window.legendasEstudo = [
     marca: "#TRIMESTRE", nome: "Trimestre", tipo: "Coluna (rastreio)", emoji: "📆", status: "em teste",
     desc: "Trimestre da revista (1T, 2T, 3T ou 4T). Fica vazio em cursos que não são por trimestre.",
     sintaxe: "#TRIMESTRE 4T", exemplo: "#TRIMESTRE 4T"
+  },
+  {
+    id: "task", forma: "coluna", campo: "task", filtro: "texto",
+    marca: "#TASK", nome: "Tarefa", tipo: "Coluna", emoji: "✅", status: "em teste",
+    desc: "Uma tarefa a fazer ligada à anotação (por exemplo, completar uma referência ou revisar um texto). O conteúdo é a própria tarefa, por extenso.",
+    sintaxe: "#TASK texto da tarefa", exemplo: "#TASK Informar a página da revista"
+  },
+  {
+    id: "nota", forma: "coluna", campo: "nota", filtro: "texto",
+    marca: "#NOTA", nome: "Nota (anotar)", tipo: "Coluna", emoji: "🗒️", status: "em teste",
+    desc: "Anotação livre sobre o assunto, por extenso. É o lugar para o que você quer registrar e não tem outra legenda.",
+    sintaxe: "#NOTA texto da anotação", exemplo: "#NOTA Lembrar de relacionar com Romanos 5"
+  },
+  {
+    id: "df", forma: "coluna", campo: "df", filtro: "texto",
+    marca: "#DF", nome: "Definição", tipo: "Coluna", emoji: "📚", status: "em teste",
+    desc: "Definição de um termo ou conceito, por extenso. O filtro busca por palavra dentro da definição.",
+    sintaxe: "#DF termo: definição", exemplo: "#DF Tribulação: aflição que pressiona o crente"
+  },
+  {
+    id: "respcent", forma: "coluna", campo: "respcent", filtro: "texto",
+    marca: "#RESPCENT", nome: "Resposta central", tipo: "Coluna", emoji: "🎯", status: "em teste",
+    desc: "A resposta central da lição: é a resposta para o título da lição, escrita por extenso. Em geral há uma por lição.",
+    sintaxe: "#RESPCENT resposta ao título da lição", exemplo: "#RESPCENT Resposta central de exemplo"
   }
 ];
