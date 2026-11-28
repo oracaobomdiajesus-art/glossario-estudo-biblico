@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudo · Glossário Bíblico</title>
+<style>
+:root{--roxo:#5b3a6b;--fundo:#faf8fc;--linha:#e3dcea;--cinza:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:#222;line-height:1.55}
+header{background:var(--roxo);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;font-size:13.5px;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}
+nav.topo{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+nav.topo a{font-size:13px;color:var(--roxo);text-decoration:none;border:1px solid var(--linha);background:#fff;padding:5px 10px;border-radius:16px}
+.secao{display:inline-flex;align-items:center;gap:8px;margin:6px 0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--roxo);text-decoration:none}
+.secao .chip{font-family:ui-monospace,Consolas,monospace;background:#f0e9f5;border-radius:7px;padding:1px 8px;font-size:12px;letter-spacing:0}
+details.pergunta{background:#fff;border:1px solid var(--linha);border-radius:14px;margin:0 0 12px;overflow:hidden}
+details.pergunta>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;font-size:17px;color:var(--roxo);display:flex;gap:10px;align-items:flex-start}
+details.pergunta>summary::-webkit-details-marker{display:none}
+details.pergunta>summary::before{content:"❓";flex:none}
+details.pergunta>summary::after{content:"▾";margin-left:auto;color:var(--cinza);flex:none}
+details.pergunta[open]>summary::after{content:"▴"}
+.corpo{padding:0 14px 12px}
+.bloco-tag{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#f0e9f5;color:var(--roxo);border-radius:7px;padding:1px 8px;text-decoration:none;margin:4px 0 6px}
+.trecho{border-left:4px solid var(--roxo);background:#fbf9fd;border-radius:0 10px 10px 0;padding:9px 12px;margin:0 0 9px}
+.ref{font-weight:700;font-size:14.5px;margin-bottom:3px}
+.ref .cruz{margin-right:4px}
+.vers{font-size:15.5px;font-family:Georgia,"Times New Roman",serif}
+.vers sup{font-family:system-ui,sans-serif;font-weight:700;color:var(--roxo);font-size:.68em;margin-right:2px}
+.aviso{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:8px 12px;font-size:13.5px;margin:0 0 10px}
+.aviso code{background:#fff;border-radius:5px;padding:0 5px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Estudo</h1>
+  <p>Montado a partir das suas anotações e das legendas centrais.</p>
+</header>
+<main>
+  <nav class="topo"><a href="legendas.html">📖 Legendas</a></nav>
+  <div id="avisos"></div>
+  <div id="conteudo"></div>
+</main>
+<script src="biblioteca/legendas-estudo.js"></script>
+<script src="dados/estudo/estudo-sofrimento.js"></script>
+<script>
+(function(){
+  var NOMES={"Gn":"Gênesis","Êx":"Êxodo","Lv":"Levítico","Nm":"Números","Dt":"Deuteronômio","Js":"Josué","Jz":"Juízes","Rt":"Rute","1 Sm":"1 Samuel","2 Sm":"2 Samuel","1 Rs":"1 Reis","2 Rs":"2 Reis","1 Cr":"1 Crônicas","2 Cr":"2 Crônicas","Ed":"Esdras","Ne":"Neemias","Et":"Ester","Jó":"Jó","Sl":"Salmos","Pv":"Provérbios","Ec":"Eclesiastes","Ct":"Cantares","Is":"Isaías","Jr":"Jeremias","Lm":"Lamentações","Ez":"Ezequiel","Dn":"Daniel","Os":"Oséias","Jl":"Joel","Am":"Amós","Ob":"Obadias","Jn":"Jonas","Mq":"Miquéias","Na":"Naum","Hc":"Habacuque","Sf":"Sofonias","Ag":"Ageu","Zc":"Zacarias","Ml":"Malaquias","Mt":"Mateus","Mc":"Marcos","Lc":"Lucas","Jo":"João","At":"Atos","Rm":"Romanos","1 Co":"1 Coríntios","2 Co":"2 Coríntios","Gl":"Gálatas","Ef":"Efésios","Fp":"Filipenses","Cl":"Colossenses","1 Ts":"1 Tessalonicenses","2 Ts":"2 Tessalonicenses","1 Tm":"1 Timóteo","2 Tm":"2 Timóteo","Tt":"Tito","Fm":"Filemom","Hb":"Hebreus","Tg":"Tiago","1 Pe":"1 Pedro","2 Pe":"2 Pedro","1 Jo":"1 João","2 Jo":"2 João","3 Jo":"3 João","Jd":"Judas","Ap":"Apocalipse"};
+  var DEF={}; (window.legendasEstudo||[]).forEach(function(l){DEF[l.marca.toUpperCase()]=l;});
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function nomeRef(r){var m=r.match(/^(.+?)\s+(\d+\.[\d,\-]+)$/);return m?(NOMES[m[1]]||m[1])+" "+m[2]:r;}
+  function link(marca){var d=DEF[marca.toUpperCase()];return d?'<a class="bloco-tag" href="legendas.html#'+d.id+'">'+esc(marca)+'</a>':'';}
+  // versículos: separa "8 texto 9 texto" em partes numeradas
+  function versiculos(t){
+    t=t.replace(/^["“]|["”]$/g,"").trim();
+    var partes=t.split(/(?:^|\s)(\d{1,3})\s+(?=\S)/); // [antes, n, texto, n, texto...]
+    if(partes.length<3) return esc(t);
+    var out=partes[0]?esc(partes[0])+" ":"";
+    for(var i=1;i<partes.length;i+=2) out+='<sup>'+partes[i]+'</sup>'+esc(partes[i+1].trim())+" ";
+    return out.trim();
+  }
+  // ---- leitura das anotações ----
+  var RX_REF=/^(?:✝️\s*)?((?:[1-3]\s)?[A-Za-zÀ-ú]{1,3}\s\d+\.[\d,\-]+)\s*:\s*$/;
+  var linhas=(window.estudoNotas&&estudoNotas.texto||"").split(/\r?\n/);
+  var secoes=[],secao=null,perg=null,bloco=null,desconhecidas={},trecho=null;
+  function novaSecao(){ if(!secao){secao={perguntas:[]};secoes.push(secao);} return secao; }
+  for(var i=0;i<linhas.length;i++){
+    var s=linhas[i].trim(); if(!s) continue;
+    var m;
+    if(/^#DIALOGOS\b/i.test(s)){ secao={perguntas:[]};secoes.push(secao);perg=null;bloco=null;trecho=null;continue; }
+    if((m=s.match(/^#\?\s*-?\s*(.*)$/))){ novaSecao(); perg={titulo:m[1],blocos:[]};secao.perguntas.push(perg);bloco=null;trecho=null;continue; }
+    if(/^#BIBLIA\b/i.test(s)){ novaSecao(); if(!perg){perg={titulo:"",blocos:[]};secao.perguntas.push(perg);} bloco={tipo:"biblia",trechos:[]};perg.blocos.push(bloco);trecho=null;continue; }
+    if(/^#[A-Za-zÀ-ú?]/.test(s)){ var nome=s.split(/\s/)[0]; desconhecidas[nome]=1; bloco=null;trecho=null;continue; }
+    if(bloco&&bloco.tipo==="biblia"){
+      if((m=s.match(RX_REF))){ trecho={ref:m[1],texto:""};bloco.trechos.push(trecho);continue; }
+      if(trecho&&!trecho.texto){ trecho.texto=s; continue; }
+    }
+  }
+  // ---- desenho ----
+  document.getElementById("titulo").textContent="Estudo: "+((window.estudoNotas&&estudoNotas.titulo)||"");
+  var html="";
+  secoes.forEach(function(sc){
+    html+='<a class="secao" href="legendas.html#dialogos"><span class="chip">#DIALOGOS</span> 💬 Diálogos</a>';
+    sc.perguntas.forEach(function(p){
+      html+='<details class="pergunta" open><summary>'+esc(p.titulo||"(sem pergunta)")+'</summary><div class="corpo">';
+      p.blocos.forEach(function(b){
+        html+=link("#BIBLIA");
+        b.trechos.forEach(function(t){
+          html+='<div class="trecho"><div class="ref"><span class="cruz">✝️</span>'+esc(nomeRef(t.ref))+'</div><div class="vers">'+versiculos(t.texto)+'</div></div>';
+        });
+      });
+      html+='</div></details>';
+    });
+  });
+  document.getElementById("conteudo").innerHTML=html||'<p>Nenhuma anotação encontrada.</p>';
+  var ds=Object.keys(desconhecidas);
+  if(ds.length) document.getElementById("avisos").innerHTML='<div class="aviso">Marcações sem legenda definida: '+ds.map(function(d){return "<code>"+esc(d)+"</code>";}).join(", ")+'. Defina em <code>biblioteca/legendas-estudo.js</code>.</div>';
+})();
+</script>
+</body>
+</html>
