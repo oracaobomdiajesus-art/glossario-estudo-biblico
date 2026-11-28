@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca Central · Glossário Bíblico</title>
+<style>
+:root{--roxo:#5b3a6b;--fundo:#faf8fc;--linha:#e3dcea;--cinza:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:#222;line-height:1.55}
+header{background:var(--roxo);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;font-size:13.5px;opacity:.85}
+main{max-width:820px;margin:0 auto;padding:14px 14px 70px}
+nav.topo{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+nav.topo a{font-size:13px;color:var(--roxo);text-decoration:none;border:1px solid var(--linha);background:#fff;padding:5px 10px;border-radius:16px}
+h2{font-size:14px;color:var(--roxo);margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--linha);background:#fff;border-radius:18px;padding:7px 12px;font-size:14px;cursor:pointer;font-family:inherit;color:#222}
+.chip small{display:block;color:var(--cinza);font-size:11.5px;line-height:1.2}
+.chip.on{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.chip.on small{color:#e6d9ee}
+.chip.cod{font-family:ui-monospace,Consolas,monospace;font-size:13px;padding:5px 10px}
+.chip.cod.on{background:#f0e9f5;color:var(--roxo);border-color:var(--roxo);font-weight:700}
+.linha{display:flex;gap:8px;margin:8px 0}
+.linha input{flex:1;padding:10px 12px;font-size:16px;border:1px solid var(--linha);border-radius:10px}
+.btn{border:1px solid var(--roxo);background:var(--roxo);color:#fff;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+.btn.sec{background:#fff;color:var(--roxo)}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.msg{font-size:13px;color:#a33;min-height:18px}
+.resultado{margin-top:6px}
+.passagem{background:#fff;border:1px solid var(--linha);border-left:5px solid var(--roxo);border-radius:0 12px 12px 0;padding:11px 14px;margin:0 0 12px}
+.passagem h3{margin:0 0 5px;font-size:16px;color:var(--roxo);display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.passagem h3 button{border:0;background:none;color:var(--cinza);font-size:18px;cursor:pointer}
+.vers{font-family:Georgia,"Times New Roman",serif;font-size:15.5px}
+.vers sup{font-family:system-ui,sans-serif;font-weight:700;color:var(--roxo);font-size:.68em;margin-right:2px}
+.notas{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.nota{font-size:12.5px;background:#f6f3f9;border:1px solid var(--linha);border-radius:8px;padding:3px 8px}
+.nota b{font-family:ui-monospace,Consolas,monospace;color:var(--roxo)}
+.vazio{color:var(--cinza);font-style:italic;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Biblioteca Central da Bíblia</h1>
+  <p>Bíblia inteira (Almeida) com as anotações ligadas aos versículos. Protótipo: estudo "Sofrimento".</p>
+</header>
+<main>
+  <nav class="topo"><a href="estudo.html">Estudo</a><a href="legendas.html">Legendas</a></nav>
+
+  <h2>1 · Filtrar por código</h2>
+  <div class="chips" id="codigos"></div>
+
+  <h2>2 · Referências anotadas (toque em uma ou várias)</h2>
+  <div class="chips" id="refs"></div>
+
+  <h2>Abrir qualquer referência</h2>
+  <div class="linha"><input id="livre" type="text" placeholder="Ex.: Rm 8.28  ou  Salmos 23.1-6" autocapitalize="none"><button class="btn sec" id="abrir">Abrir</button></div>
+  <div class="msg" id="msg"></div>
+
+  <div class="acoes">
+    <button class="btn" id="todas">Selecionar todas as listadas</button>
+    <button class="btn sec" id="limpar">Limpar seleção</button>
+  </div>
+
+  <h2>Trechos selecionados</h2>
+  <div class="resultado" id="resultado"></div>
+</main>
+<script src="biblioteca/biblia-almeida.js"></script>
+<script src="biblioteca/legendas-estudo.js"></script>
+<script src="biblioteca/anotacoes-biblia.js"></script>
+<script>
+(function(){
+  var NOME={gn:"Gênesis",ex:"Êxodo",lv:"Levítico",nm:"Números",dt:"Deuteronômio",js:"Josué",jz:"Juízes",rt:"Rute","1sm":"1 Samuel","2sm":"2 Samuel","1rs":"1 Reis","2rs":"2 Reis","1cr":"1 Crônicas","2cr":"2 Crônicas",ed:"Esdras",ne:"Neemias",et:"Ester",job:"Jó",sl:"Salmos",pv:"Provérbios",ec:"Eclesiastes",ct:"Cantares",is:"Isaías",jr:"Jeremias",lm:"Lamentações",ez:"Ezequiel",dn:"Daniel",os:"Oséias",jl:"Joel",am:"Amós",ob:"Obadias",jn:"Jonas",mq:"Miquéias",na:"Naum",hc:"Habacuque",sf:"Sofonias",ag:"Ageu",zc:"Zacarias",ml:"Malaquias",mt:"Mateus",mc:"Marcos",lc:"Lucas",jo:"João",at:"Atos",rm:"Romanos","1co":"1 Coríntios","2co":"2 Coríntios",gl:"Gálatas",ef:"Efésios",fp:"Filipenses",cl:"Colossenses","1ts":"1 Tessalonicenses","2ts":"2 Tessalonicenses","1tm":"1 Timóteo","2tm":"2 Timóteo",tt:"Tito",fm:"Filemom",hb:"Hebreus",tg:"Tiago","1pe":"1 Pedro","2pe":"2 Pedro","1jo":"1 João","2jo":"2 João","3jo":"3 João",jd:"Judas",ap:"Apocalipse"};
+  var ABREV={gn:"Gn",ex:"Êx",lv:"Lv",nm:"Nm",dt:"Dt",js:"Js",jz:"Jz",rt:"Rt","1sm":"1 Sm","2sm":"2 Sm","1rs":"1 Rs","2rs":"2 Rs","1cr":"1 Cr","2cr":"2 Cr",ed:"Ed",ne:"Ne",et:"Et",job:"Jó",sl:"Sl",pv:"Pv",ec:"Ec",ct:"Ct",is:"Is",jr:"Jr",lm:"Lm",ez:"Ez",dn:"Dn",os:"Os",jl:"Jl",am:"Am",ob:"Ob",jn:"Jn",mq:"Mq",na:"Na",hc:"Hc",sf:"Sf",ag:"Ag",zc:"Zc",ml:"Ml",mt:"Mt",mc:"Mc",lc:"Lc",jo:"Jo",at:"At",rm:"Rm","1co":"1 Co","2co":"2 Co",gl:"Gl",ef:"Ef",fp:"Fp",cl:"Cl","1ts":"1 Ts","2ts":"2 Ts","1tm":"1 Tm","2tm":"2 Tm",tt:"Tt",fm:"Fm",hb:"Hb",tg:"Tg","1pe":"1 Pe","2pe":"2 Pe","1jo":"1 Jo","2jo":"2 Jo","3jo":"3 Jo",jd:"Jd",ap:"Ap"};
+  function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g,"");}
+  var BUSCA={}; Object.keys(NOME).forEach(function(k){BUSCA[norm(NOME[k])]=k;BUSCA[norm(ABREV[k])]=k;BUSCA[k]=k;});
+  BUSCA["salmo"]="sl";BUSCA["cantares"]="ct";BUSCA["cantaresdesalomao"]="ct";
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  var BIB=window.BIBLIA_ALMEIDA, ANOT=window.anotacoesBiblia||[];
+  var CODIGOS=(window.legendasEstudo||[]).filter(function(l){return l.tipo!=="Item do bloco";}).map(function(l){return {col:l.marca.replace("#","").toLowerCase().replace("?","pergunta"),marca:l.marca};});
+  // itens da biblioteca: anotados + abertos livremente
+  var itens=[], sel={}, filtro={};
+  ANOT.forEach(function(a){itens.push({chave:a.id,livro:a.livro,cap:a.cap,vs:a.versiculos,ref:a.ref,anot:a});});
+  function lerRef(txt){
+    var m=txt.trim().match(/^(.+?)\s+(\d+)\.([\d,\-]+)$/); if(!m) return null;
+    var slug=BUSCA[norm(m[1])]; if(!slug||!BIB[slug]) return null;
+    var cap=+m[2]; if(!BIB[slug][cap-1]) return null;
+    var vs=[]; m[3].split(",").forEach(function(p){var a=p.split("-").map(Number);var z=a[a.length-1];for(var v=a[0];v<=z;v++) if(BIB[slug][cap-1][v-1]) vs.push(v);});
+    if(!vs.length) return null;
+    return {livro:slug,cap:cap,vs:vs};
+  }
+  function rotulo(it){return NOME[it.livro]+" "+it.cap+"."+resumoVs(it.vs);}
+  function resumoVs(v){var out=[],i=0;while(i<v.length){var j=i;while(j+1<v.length&&v[j+1]===v[j]+1)j++;out.push(j>i?v[i]+"-"+v[j]:String(v[i]));i=j+1;}return out.join(",");}
+  function passaFiltro(it){ if(!it.anot) return true; return Object.keys(filtro).every(function(c){return filtro[c]?!!it.anot[c]:true;}); }
+  function desenharCodigos(){
+    document.getElementById("codigos").innerHTML=CODIGOS.map(function(c){return '<button class="chip cod'+(filtro[c.col]?' on':'')+'" data-cod="'+c.col+'">'+esc(c.marca)+'</button>';}).join("");
+  }
+  function desenharRefs(){
+    var l=itens.filter(function(it){return it.anot&&passaFiltro(it);});
+    document.getElementById("refs").innerHTML=l.length?l.map(function(it){
+      return '<button class="chip'+(sel[it.chave]?' on':'')+'" data-ref="'+esc(it.chave)+'">'+esc(rotulo(it))+(it.anot.pergunta?'<small>'+esc(it.anot.pergunta)+'</small>':'')+'</button>';
+    }).join(""):'<span class="vazio">Nenhuma referência com esses códigos.</span>';
+  }
+  function desenharResultado(){
+    var el=document.getElementById("resultado");
+    var l=itens.filter(function(it){return sel[it.chave];});
+    if(!l.length){el.innerHTML='<p class="vazio">Toque numa ou mais referências para ver só esses trechos.</p>';return;}
+    el.innerHTML=l.map(function(it){
+      var txt=it.vs.map(function(v){return '<sup>'+v+'</sup>'+esc(BIB[it.livro][it.cap-1][v-1])+" ";}).join("");
+      var notas="";
+      if(it.anot){notas='<div class="notas">'+CODIGOS.filter(function(c){return it.anot[c.col];}).map(function(c){return '<span class="nota"><b>'+esc(c.marca)+'</b> '+(it.anot[c.col]==="✝️"?"":esc(it.anot[c.col]))+'</span>';}).join("")+(it.anot.estudo?'<span class="nota">estudo: '+esc(it.anot.estudo)+'</span>':'')+'</div>';}
+      return '<div class="passagem"><h3><span>✝️ '+esc(rotulo(it))+'</span><button data-fechar="'+esc(it.chave)+'" title="Tirar da seleção" aria-label="Tirar da seleção">×</button></h3><div class="vers">'+txt+'</div>'+notas+'</div>';
+    }).join("");
+  }
+  function tudo(){desenharCodigos();desenharRefs();desenharResultado();}
+  document.getElementById("codigos").addEventListener("click",function(e){var b=e.target.closest("[data-cod]");if(!b)return;filtro[b.dataset.cod]=!filtro[b.dataset.cod];tudo();});
+  document.getElementById("refs").addEventListener("click",function(e){var b=e.target.closest("[data-ref]");if(!b)return;var k=b.dataset.ref;if(sel[k])delete sel[k];else sel[k]=1;tudo();});
+  document.getElementById("resultado").addEventListener("click",function(e){var b=e.target.closest("[data-fechar]");if(!b)return;delete sel[b.dataset.fechar];tudo();});
+  document.getElementById("todas").addEventListener("click",function(){itens.forEach(function(it){if(it.anot&&passaFiltro(it))sel[it.chave]=1;});tudo();});
+  document.getElementById("limpar").addEventListener("click",function(){sel={};tudo();});
+  function abrir(){
+    var inp=document.getElementById("livre"),msg=document.getElementById("msg");
+    var r=lerRef(inp.value);
+    if(!r){msg.textContent="Não entendi essa referência. Use o formato Livro cap.vers, por exemplo Rm 8.28.";return;}
+    msg.textContent="";
+    var it={chave:"livre:"+r.livro+"."+r.cap+"."+resumoVs(r.vs),livro:r.livro,cap:r.cap,vs:r.vs};
+    if(!itens.some(function(x){return x.chave===it.chave;})) itens.push(it);
+    sel[it.chave]=1; inp.value=""; tudo();
+  }
+  document.getElementById("abrir").addEventListener("click",abrir);
+  document.getElementById("livre").addEventListener("keydown",function(e){if(e.key==="Enter")abrir();});
+  tudo();
+})();
+</script>
+</body>
+</html>
