@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estudo da lição · Glossário Bíblico</title>
 <link rel="stylesheet" href="biblioteca/tabela-anotacoes.css">
+<style>.tg.rast{background:#e8eef7;color:#2f4d7a}.chips-lic{margin:0 0 12px}</style>
 </head>
 <body>
 <header>
@@ -13,6 +14,7 @@
 </header>
 <main>
   <nav class="topo"><select id="seletor" aria-label="Escolher lição"></select><a href="biblioteca.html">📚 Biblioteca</a><a href="legendas.html">📖 Legendas</a></nav>
+  <div class="chips-lic" id="chipsLicao"></div>
   <div class="abas"><button id="aLeitura" class="on">Leitura</button><button id="aTabela">Tabela</button></div>
 
   <section id="vLeitura"><div id="leitura"></div></section>
@@ -45,6 +47,7 @@
   sel.innerHTML=chaves.map(function(k){var p=k.split("|");return '<option value="'+encodeURIComponent(k)+'"'+(k===atual?" selected":"")+'>'+p[0]+" · "+p[1]+" · Lição "+p[2]+'</option>';}).join("")||'<option>Nenhuma lição com anotações</option>';
   sel.addEventListener("change",function(){var p=decodeURIComponent(sel.value).split("|");location.search="?curso="+encodeURIComponent(p[0])+"&livro="+encodeURIComponent(p[1])+"&licao="+encodeURIComponent(p[2]);});
   document.getElementById("titulo").textContent=CURSO?(CURSO+" · "+LIVRO+" · Lição "+LICAO):"Estudo da lição";
+  document.getElementById("chipsLicao").innerHTML=CURSO?['#CURSO '+CURSO,'#LIVRO '+LIVRO,'#LICAO '+LICAO].map(function(t){return '<span class="tg rast">'+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';}).join(""):"";
   document.getElementById("aLeitura").onclick=function(){vis("L");}; document.getElementById("aTabela").onclick=function(){vis("T");};
   function vis(w){document.getElementById("vLeitura").hidden=w!=="L";document.getElementById("vTabela").hidden=w!=="T";document.getElementById("aLeitura").className=w==="L"?"on":"";document.getElementById("aTabela").className=w==="T"?"on":"";}
   window.tabelaConfig={
@@ -62,7 +65,8 @@
           if(r.alerta) h+='<div class="meta"><b>Alerta:</b> '+u.esc(r.alerta)+'</div>';
           if(r._refs.length) h+=r._refs.map(function(x){return '<div class="passagem"><h3>✝️ '+u.esc(u.rotulo(x))+'</h3><div class="vers">'+x.vs.map(function(v){return '<sup>'+v+'</sup>'+u.esc(u.BIB[x.livro][x.cap-1][v-1])+" ";}).join("")+'</div></div>';}).join("");
           else h+='<div class="meta"><span class="aguarda">aguardando ref</span></div>';
-          h+='<div class="meta">'+(r.etiquetas||[]).map(function(t){return '<span class="tg">'+u.esc(t)+'</span>';}).join("")+(r.exemplo?'<span class="ex">exemplo</span>':'')+'</div>';
+          var rast=['#CURSO '+r.curso,'#LIVRO '+r.livro,'#LICAO '+r.licao].concat(r.pagina?['#PAGINA '+r.pagina]:[]);
+          h+='<div class="meta">'+rast.map(function(t){return '<span class="tg rast">'+u.esc(t)+'</span>';}).join("")+(r.etiquetas||[]).map(function(t){return '<span class="tg">'+u.esc(t)+'</span>';}).join("")+(r.exemplo?'<span class="ex">exemplo</span>':'')+'</div>';
           return h;}).join("")+'</div></details>';
       }).join(""):'<p class="vazio">Nenhuma anotação com esses filtros.</p>';
     }
