@@ -82,5 +82,29 @@ window.legendasEstudo = [
     marca: "#REF", nome: "Referência bíblica", tipo: "Coluna", emoji: "📖", status: "em teste",
     desc: "Referência bíblica da linha. Aceita sl91:1-3 ou Sl 91.1-3 e aparece como Salmos 91.1-3. O filtro é por livro, e ao tocar na referência o trecho abre.",
     sintaxe: "#REF sl91:1-3", exemplo: "#REF sl91:1-3, fp4:6-7"
+  },
+  {
+    id: "curso", forma: "coluna", campo: "curso", filtro: "lista", grupo: "rastreio",
+    marca: "#CURSO", nome: "Curso", tipo: "Coluna (rastreio)", emoji: "🎓", status: "em teste",
+    desc: "De qual curso vem a anotação (Escola Dominical, Teologia…). Faz parte do rastreamento: diz de onde a anotação saiu.",
+    sintaxe: "#CURSO Escola Dominical", exemplo: "#CURSO Escola Dominical"
+  },
+  {
+    id: "livro", forma: "coluna", campo: "livro", filtro: "lista", grupo: "rastreio",
+    marca: "#LIVRO", nome: "Livro / revista", tipo: "Coluna (rastreio)", emoji: "📘", status: "em teste",
+    desc: "O livro ou a revista do curso (por exemplo a revista Jovens do 4º trimestre de 2026, ou o Livro 8 da Teologia). Não confundir com o livro da Bíblia, que fica dentro do #REF.",
+    sintaxe: "#LIVRO Jovens 4T2026", exemplo: "#LIVRO Jovens 4T2026"
+  },
+  {
+    id: "licao", forma: "coluna", campo: "licao", filtro: "lista", grupo: "rastreio",
+    marca: "#LICAO", nome: "Lição", tipo: "Coluna (rastreio)", emoji: "📝", status: "em teste",
+    desc: "Número da lição dentro do livro ou da revista.",
+    sintaxe: "#LICAO 9", exemplo: "#LICAO 9"
+  },
+  {
+    id: "pagina", forma: "coluna", campo: "pagina", filtro: "lista", grupo: "rastreio",
+    marca: "#PAGINA", nome: "Página da lição", tipo: "Coluna (rastreio)", emoji: "📄", status: "em teste",
+    desc: "Página da revista ou do livro onde está o assunto da anotação. Pode ficar vazia até você informar.",
+    sintaxe: "#PAGINA 64", exemplo: "#PAGINA 64"
   }
 ];
