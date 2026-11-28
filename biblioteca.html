@@ -46,7 +46,7 @@ h2{font-size:14px;color:var(--roxo);margin:18px 0 6px;text-transform:uppercase;l
   <p>Bíblia inteira (Almeida) com as anotações ligadas aos versículos. Protótipo: estudo "Sofrimento".</p>
 </header>
 <main>
-  <nav class="topo"><a href="estudo.html">Estudo</a><a href="legendas.html">Legendas</a></nav>
+  <nav class="topo"><a href="estudo.html">Estudo</a><a href="legendas.html">Legendas</a><a href="biblioteca-tabela.html">Tabela</a></nav>
 
   <h2>1 · Filtrar por código</h2>
   <div class="chips" id="codigos"></div>
@@ -78,7 +78,7 @@ h2{font-size:14px;color:var(--roxo);margin:18px 0 6px;text-transform:uppercase;l
   BUSCA["salmo"]="sl";BUSCA["cantares"]="ct";BUSCA["cantaresdesalomao"]="ct";
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
   var BIB=window.BIBLIA_ALMEIDA, ANOT=window.anotacoesBiblia||[];
-  var CODIGOS=(window.legendasEstudo||[]).filter(function(l){return l.tipo!=="Item do bloco";}).map(function(l){return {col:l.marca.replace("#","").toLowerCase().replace("?","pergunta"),marca:l.marca};});
+  var CODIGOS=(window.legendasEstudo||[]).filter(function(l){return ["dialogos","pergunta","biblia"].indexOf(l.id)>-1;}).map(function(l){return {col:l.marca.replace("#","").toLowerCase().replace("?","pergunta"),marca:l.marca};});
   // itens da biblioteca: anotados + abertos livremente
   var itens=[], sel={}, filtro={};
   ANOT.forEach(function(a){itens.push({chave:a.id,livro:a.livro,cap:a.cap,vs:a.versiculos,ref:a.ref,anot:a});});

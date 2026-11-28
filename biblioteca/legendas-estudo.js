@@ -8,6 +8,7 @@
 window.legendasEstudo = [
   {
     id: "dialogos",
+    forma: "etiqueta",
     marca: "#DIALOGOS",
     nome: "Diálogos",
     tipo: "Seção",
@@ -19,6 +20,7 @@ window.legendasEstudo = [
   },
   {
     id: "pergunta",
+    forma: "coluna", campo: "pergunta", filtro: "lista",
     marca: "#?",
     nome: "Pergunta",
     tipo: "Item do diálogo",
@@ -30,6 +32,7 @@ window.legendasEstudo = [
   },
   {
     id: "biblia",
+    forma: "etiqueta",
     marca: "#BIBLIA",
     nome: "Bíblia",
     tipo: "Bloco",
@@ -49,5 +52,35 @@ window.legendasEstudo = [
     desc: "Marca o início de cada trecho dentro de #BIBLIA. É o mesmo símbolo que já existe na legenda de emojis das lições. O símbolo é opcional na primeira linha: a página reconhece a referência mesmo sem ele.",
     sintaxe: "✝️ Livro cap.versículos:",
     exemplo: "✝️ Sl 40.1-3:"
+    },
+  {
+    id: "pastor", forma: "coluna", campo: "pastor", filtro: "lista",
+    marca: "#PASTOR", nome: "Pastor", tipo: "Coluna", emoji: "🧑\u200d🏫", status: "em teste",
+    desc: "Quem pregou ou ensinou. Pode ter mais de um nome na mesma célula, separados por vírgula. O filtro lista os nomes que existem.",
+    sintaxe: "#PASTOR Nome Sobrenome, Outro Nome", exemplo: "#PASTOR Vinícius Iracet, Bruno Leonardo"
+  },
+  {
+    id: "data", forma: "coluna", campo: "data", filtro: "lista",
+    marca: "#DATA", nome: "Data", tipo: "Coluna", emoji: "📅", status: "em teste",
+    desc: "Data da pregação ou do estudo, no formato dia/mês/ano. Pode ter mais de uma, separadas por vírgula.",
+    sintaxe: "#DATA 01/01/2027", exemplo: "#DATA 01/01/2027, 08/01/2027"
+  },
+  {
+    id: "chave", forma: "coluna", campo: "chave", filtro: "texto",
+    marca: "#CHAVE", nome: "Frase-chave", tipo: "Coluna", emoji: "🔑", status: "em teste",
+    desc: "A frase-chave por extenso. O filtro é por busca de palavra dentro da frase.",
+    sintaxe: "#CHAVE frase por extenso", exemplo: "#CHAVE Frase-chave de exemplo"
+  },
+  {
+    id: "alerta", forma: "coluna", campo: "alerta", filtro: "texto",
+    marca: "#ALERTA", nome: "Frase de alerta", tipo: "Coluna", emoji: "⚠️", status: "em teste",
+    desc: "A frase de alerta por extenso. O filtro é por busca de palavra dentro da frase.",
+    sintaxe: "#ALERTA frase por extenso", exemplo: "#ALERTA Alerta de exemplo"
+  },
+  {
+    id: "ref", forma: "coluna", campo: "ref", filtro: "ref",
+    marca: "#REF", nome: "Referência bíblica", tipo: "Coluna", emoji: "📖", status: "em teste",
+    desc: "Referência bíblica da linha. Aceita sl91:1-3 ou Sl 91.1-3 e aparece como Salmos 91.1-3. O filtro é por livro, e ao tocar na referência o trecho abre.",
+    sintaxe: "#REF sl91:1-3", exemplo: "#REF sl91:1-3, fp4:6-7"
   }
 ];

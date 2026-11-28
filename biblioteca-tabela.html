@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabela de anotações · Glossário Bíblico</title>
+<style>
+:root{--roxo:#5b3a6b;--fundo:#faf8fc;--linha:#e3dcea;--cinza:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:#222;line-height:1.45}
+header{background:var(--roxo);color:#fff;padding:16px}
+header h1{margin:0;font-size:19px}
+header p{margin:4px 0 0;font-size:13px;opacity:.85}
+main{padding:12px 10px 70px;max-width:1100px;margin:0 auto}
+nav.topo{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+nav.topo a{font-size:13px;color:var(--roxo);text-decoration:none;border:1px solid var(--linha);background:#fff;padding:5px 10px;border-radius:16px}
+.aviso{background:#fff7e6;border:1px solid #f0d9a8;border-radius:10px;padding:7px 11px;font-size:13px;margin:0 0 10px}
+.barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;font-size:13px}
+.barra .n{color:var(--cinza);margin-right:4px}
+.fchip{background:#f0e9f5;border:1px solid var(--roxo);color:var(--roxo);border-radius:14px;padding:3px 4px 3px 10px;font-size:12.5px;display:inline-flex;gap:4px;align-items:center}
+.fchip button{border:0;background:none;color:var(--roxo);font-size:15px;cursor:pointer;padding:0 5px}
+.btn{border:1px solid var(--roxo);background:var(--roxo);color:#fff;border-radius:9px;padding:7px 12px;font-size:13.5px;cursor:pointer}
+.btn.sec{background:#fff;color:var(--roxo)}
+.tabwrap{overflow:auto;border:1px solid var(--linha);border-radius:10px;background:#fff;max-height:62vh}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{border-bottom:1px solid var(--linha);border-right:1px solid #f0ebf4;padding:7px 9px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#f0e9f5;z-index:2;font-size:12.5px;white-space:nowrap}
+th .fb{border:1px solid var(--linha);background:#fff;border-radius:6px;font-size:11px;padding:1px 6px;margin-left:5px;cursor:pointer;color:var(--roxo)}
+th .fb.ativo{background:var(--roxo);color:#fff;border-color:var(--roxo)}
+th .mk{font-family:ui-monospace,Consolas,monospace;color:var(--roxo)}
+td.sel,th.sel{width:34px;text-align:center}
+tr.marcada td{background:#faf5fd}
+.ex{font-size:10.5px;color:#9a6b00;background:#fff3d6;border-radius:6px;padding:0 5px;margin-left:4px}
+.tg{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f0e9f5;color:var(--roxo);border-radius:6px;padding:1px 6px;margin:0 3px 3px 0}
+.rf{display:inline-block;border:1px solid var(--roxo);color:var(--roxo);background:#fff;border-radius:12px;padding:1px 8px;margin:0 3px 3px 0;font-size:12.5px;cursor:pointer}
+.rf.on{background:var(--roxo);color:#fff}
+.painel{position:fixed;z-index:10;background:#fff;border:1px solid var(--roxo);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);width:min(300px,94vw);max-height:60vh;display:flex;flex-direction:column}
+.painel[hidden]{display:none}
+.painel h4{margin:0;padding:10px 12px 4px;font-size:13px;color:var(--roxo)}
+.painel .corpo{overflow:auto;padding:4px 12px}
+.painel label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14px}
+.painel label span.c{margin-left:auto;color:var(--cinza);font-size:12px}
+.painel input[type=search],.painel input[type=text]{width:calc(100% - 24px);margin:4px 12px;padding:8px;font-size:15px;border:1px solid var(--linha);border-radius:8px}
+.painel .pe{display:flex;gap:8px;padding:8px 12px;border-top:1px solid var(--linha);flex-wrap:wrap}
+.modo{font-size:12.5px;padding:2px 12px 6px;color:var(--cinza)}
+h2{font-size:14px;color:var(--roxo);margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.passagem{background:#fff;border:1px solid var(--linha);border-left:5px solid var(--roxo);border-radius:0 12px 12px 0;padding:10px 14px;margin:0 0 10px}
+.passagem h3{margin:0 0 4px;font-size:15.5px;color:var(--roxo)}
+.vers{font-family:Georgia,"Times New Roman",serif;font-size:15.5px}
+.vers sup{font-family:system-ui,sans-serif;font-weight:700;color:var(--roxo);font-size:.68em;margin-right:2px}
+.vazio{color:var(--cinza);font-style:italic;font-size:14px;padding:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Tabela de anotações</h1>
+  <p>Estilo Excel: filtre por coluna e combine filtros. Protótipo.</p>
+</header>
+<main>
+  <nav class="topo"><a href="biblioteca.html">Biblioteca</a><a href="estudo.html">Estudo</a><a href="legendas.html">Legendas</a></nav>
+  <div class="aviso">As linhas marcadas <span class="ex">exemplo</span> são inventadas, só para testar os filtros. As do Sofrimento são reais.</div>
+  <div class="barra" id="barra"></div>
+  <div class="tabwrap"><table id="tab"></table></div>
+  <div class="barra" style="margin-top:8px">
+    <button class="btn" id="ver">Ver trechos das linhas marcadas</button>
+    <button class="btn sec" id="marcarVis">Marcar linhas visíveis</button>
+    <button class="btn sec" id="desmarcar">Desmarcar</button>
+  </div>
+  <h2>Trechos</h2>
+  <div id="trechos"></div>
+</main>
+<div class="painel" id="painel" hidden></div>
+<script src="biblioteca/biblia-almeida.js"></script>
+<script src="biblioteca/legendas-estudo.js"></script>
+<script src="biblioteca/anotacoes-tabela.js"></script>
+<script>
+(function(){
+  var NOME={gn:"Gênesis",ex:"Êxodo",lv:"Levítico",nm:"Números",dt:"Deuteronômio",js:"Josué",jz:"Juízes",rt:"Rute","1sm":"1 Samuel","2sm":"2 Samuel","1rs":"1 Reis","2rs":"2 Reis","1cr":"1 Crônicas","2cr":"2 Crônicas",ed:"Esdras",ne:"Neemias",et:"Ester",job:"Jó",sl:"Salmos",pv:"Provérbios",ec:"Eclesiastes",ct:"Cantares",is:"Isaías",jr:"Jeremias",lm:"Lamentações",ez:"Ezequiel",dn:"Daniel",os:"Oséias",jl:"Joel",am:"Amós",ob:"Obadias",jn:"Jonas",mq:"Miquéias",na:"Naum",hc:"Habacuque",sf:"Sofonias",ag:"Ageu",zc:"Zacarias",ml:"Malaquias",mt:"Mateus",mc:"Marcos",lc:"Lucas",jo:"João",at:"Atos",rm:"Romanos","1co":"1 Coríntios","2co":"2 Coríntios",gl:"Gálatas",ef:"Efésios",fp:"Filipenses",cl:"Colossenses","1ts":"1 Tessalonicenses","2ts":"2 Tessalonicenses","1tm":"1 Timóteo","2tm":"2 Timóteo",tt:"Tito",fm:"Filemom",hb:"Hebreus",tg:"Tiago","1pe":"1 Pedro","2pe":"2 Pedro","1jo":"1 João","2jo":"2 João","3jo":"3 João",jd:"Judas",ap:"Apocalipse"};
+  var ABR={gn:"Gn",ex:"Êx",lv:"Lv",nm:"Nm",dt:"Dt",js:"Js",jz:"Jz",rt:"Rt","1sm":"1 Sm","2sm":"2 Sm","1rs":"1 Rs","2rs":"2 Rs","1cr":"1 Cr","2cr":"2 Cr",ed:"Ed",ne:"Ne",et:"Et",job:"Jó",sl:"Sl",pv:"Pv",ec:"Ec",ct:"Ct",is:"Is",jr:"Jr",lm:"Lm",ez:"Ez",dn:"Dn",os:"Os",jl:"Jl",am:"Am",ob:"Ob",jn:"Jn",mq:"Mq",na:"Na",hc:"Hc",sf:"Sf",ag:"Ag",zc:"Zc",ml:"Ml",mt:"Mt",mc:"Mc",lc:"Lc",jo:"Jo",at:"At",rm:"Rm","1co":"1 Co","2co":"2 Co",gl:"Gl",ef:"Ef",fp:"Fp",cl:"Cl","1ts":"1 Ts","2ts":"2 Ts","1tm":"1 Tm","2tm":"2 Tm",tt:"Tt",fm:"Fm",hb:"Hb",tg:"Tg","1pe":"1 Pe","2pe":"2 Pe","1jo":"1 Jo","2jo":"2 Jo","3jo":"3 Jo",jd:"Jd",ap:"Ap"};
+  function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g,"");}
+  var BUSCA={};Object.keys(NOME).forEach(function(k){BUSCA[norm(NOME[k])]=k;BUSCA[norm(ABR[k])]=k;BUSCA[k]=k;});
+  BUSCA.salmo="sl";
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  var BIB=window.BIBLIA_ALMEIDA;
+  function lerRef(t){
+    var m=String(t).trim().match(/^(.*?[A-Za-zÀ-ú])\s*(\d+)[.:]([\d,\-]+)$/); if(!m) return null;
+    var slug=BUSCA[norm(m[1])]; if(!slug||!BIB[slug]) return null;
+    var cap=+m[2]; if(!BIB[slug][cap-1]) return null;
+    var vs=[]; m[3].split(",").forEach(function(p){var a=p.split("-").map(Number),z=a[a.length-1];for(var v=a[0];v<=z;v++) if(BIB[slug][cap-1][v-1]) vs.push(v);});
+    return vs.length?{livro:slug,cap:cap,vs:vs}:null;
+  }
+  function resumo(v){var o=[],i=0;while(i<v.length){var j=i;while(j+1<v.length&&v[j+1]===v[j]+1)j++;o.push(j>i?v[i]+"-"+v[j]:String(v[i]));i=j+1;}return o.join(",");}
+  function rotulo(r){return NOME[r.livro]+" "+r.cap+"."+resumo(r.vs);}
+
+  var LEG=(window.legendasEstudo||[]);
+  var COLS=LEG.filter(function(l){return l.forma==="coluna";});
+  var ROWS=(window.anotacoesTabela||[]).map(function(r){
+    var o=Object.assign({},r); o._refs=(r.ref||[]).map(lerRef).filter(Boolean); return o;
+  });
+  function vals(r,campo){
+    if(campo==="ref") return r._refs.map(function(x){return NOME[x.livro];});
+    var v=r[campo]; if(v==null||v==="") return []; return Array.isArray(v)?v:[v];
+  }
+  function chaveData(d){var m=d.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);return m?m[3]+m[2]+m[1]:d;}
+  var F={}; // filtros: campo -> {set:{}, q:"" , modo:"OU"|"E"}
+  var marc={};
+
+  function passa(r){
+    return Object.keys(F).every(function(c){
+      var f=F[c],vs=(c==="etiquetas")?(r.etiquetas||[]):vals(r,c);
+      var ks=Object.keys(f.set||{}).filter(function(k){return f.set[k];});
+      if(f.q && vs.join(" ").toLowerCase().indexOf(f.q.toLowerCase())<0) return false;
+      if(!ks.length) return true;
+      return (f.modo==="E")?ks.every(function(k){return vs.indexOf(k)>-1;}):ks.some(function(k){return vs.indexOf(k)>-1;});
+    });
+  }
+  function ativo(c){var f=F[c];return !!f&&(!!f.q||Object.keys(f.set||{}).some(function(k){return f.set[k];}));}
+
+  function desenhar(){
+    var vis=ROWS.filter(passa);
+    var h='<thead><tr><th class="sel"></th>';
+    COLS.forEach(function(c){h+='<th><span class="mk">'+esc(c.marca)+'</span><button class="fb'+(ativo(c.campo)?' ativo':'')+'" data-f="'+c.campo+'">▾</button></th>';});
+    h+='<th><span class="mk">Etiquetas</span><button class="fb'+(ativo("etiquetas")?' ativo':'')+'" data-f="etiquetas">▾</button></th></tr></thead><tbody>';
+    vis.forEach(function(r){
+      h+='<tr'+(marc[r.id]?' class="marcada"':'')+'><td class="sel"><input type="checkbox" data-m="'+r.id+'"'+(marc[r.id]?' checked':'')+'></td>';
+      COLS.forEach(function(c){
+        var t="";
+        if(c.campo==="ref") t=r._refs.map(function(x,i){return '<span class="rf" data-rf="'+r.id+':'+i+'">'+esc(rotulo(x))+'</span>';}).join("");
+        else t=vals(r,c.campo).map(esc).join(", ");
+        if(c.campo==="pergunta"&&r.exemplo) t+=''; 
+        h+='<td>'+t+'</td>';
+      });
+      h+='<td>'+(r.etiquetas||[]).map(function(t){return '<span class="tg">'+esc(t)+'</span>';}).join("")+(r.exemplo?'<span class="ex">exemplo</span>':'')+'</td></tr>';
+    });
+    h+='</tbody>';
+    document.getElementById("tab").innerHTML=h;
+    if(!vis.length) document.getElementById("tab").innerHTML+='<tbody><tr><td colspan="'+(COLS.length+2)+'" class="vazio">Nenhuma linha com esses filtros.</td></tr></tbody>';
+    // barra de filtros ativos
+    var chips=[];
+    Object.keys(F).forEach(function(c){ if(!ativo(c)) return; var f=F[c],nome=(c==="etiquetas")?"Etiquetas":(LEG.filter(function(l){return l.campo===c;})[0]||{marca:c}).marca;
+      var ks=Object.keys(f.set||{}).filter(function(k){return f.set[k];});
+      var txt=nome+": "+ks.join(f.modo==="E"?" E ":" ou ")+(f.q?(ks.length?" + ":"")+'contém "'+f.q+'"':"");
+      chips.push('<span class="fchip">'+esc(txt)+'<button data-x="'+c+'" aria-label="Remover filtro">×</button></span>'); });
+    document.getElementById("barra").innerHTML='<span class="n">'+vis.length+' de '+ROWS.length+' linhas</span>'+chips.join("")+(chips.length?'<button class="btn sec" id="limpaTudo">Limpar filtros</button>':"");
+  }
+  // painel de filtro
+  var painel=document.getElementById("painel"), aberto=null;
+  function abrirPainel(campo,btn){
+    aberto=campo; var f=F[campo]=F[campo]||{set:{},q:"",modo:"OU"};
+    var leg=LEG.filter(function(l){return l.campo===campo;})[0]||{};
+    var texto=leg.filtro==="texto", ehEt=campo==="etiquetas";
+    var cont={}; ROWS.forEach(function(r){var vs=ehEt?(r.etiquetas||[]):vals(r,campo);vs.forEach(function(v){cont[v]=(cont[v]||0)+1;});});
+    var keys=Object.keys(cont); keys.sort(function(a,b){return campo==="data"?(chaveData(a)<chaveData(b)?-1:1):a.localeCompare(b,"pt");});
+    var h='<h4>'+(ehEt?"Etiquetas":esc(leg.marca||campo))+'</h4>';
+    if(ehEt) h+='<div class="modo">Mostrar linhas que têm: <label style="display:inline-flex;gap:4px"><input type="radio" name="modo" value="E"'+(f.modo==="E"?" checked":"")+'> todas as marcadas (E)</label> <label style="display:inline-flex;gap:4px"><input type="radio" name="modo" value="OU"'+(f.modo!=="E"?" checked":"")+'> qualquer uma (OU)</label></div>';
+    if(texto||ehEt) h+='<input type="search" id="pq" placeholder="'+(texto?'Buscar palavra na frase':'Buscar etiqueta')+'" value="'+esc(texto?f.q:"")+'">';
+    h+='<div class="corpo" id="pl">';
+    if(!texto){ h+=keys.map(function(k){return '<label><input type="checkbox" data-v="'+esc(k)+'"'+(f.set[k]?" checked":"")+'> '+esc(k)+'<span class="c">'+cont[k]+'</span></label>';}).join(""); }
+    else h+='<p class="vazio">Digite uma palavra: mostra as linhas em que a frase a contém.</p>';
+    h+='</div><div class="pe"><button class="btn sec" id="pLimpa">Limpar</button><button class="btn" id="pOk">Fechar</button></div>';
+    painel.innerHTML=h; painel.hidden=false;
+    var r=btn.getBoundingClientRect(), w=Math.min(300,window.innerWidth*0.94);
+    painel.style.left=Math.max(6,Math.min(r.left,window.innerWidth-w-6))+"px"; painel.style.top=(r.bottom+4)+"px";
+  }
+  document.getElementById("tab").addEventListener("click",function(e){
+    var b=e.target.closest("[data-f]"); if(b){ if(!painel.hidden&&aberto===b.dataset.f){painel.hidden=true;aberto=null;} else abrirPainel(b.dataset.f,b); return; }
+    var rf=e.target.closest("[data-rf]"); if(rf){ var p=rf.dataset.rf.split(":"),r=ROWS.filter(function(x){return x.id===p[0];})[0]; mostrar([r._refs[+p[1]]]); }
+  });
+  document.getElementById("tab").addEventListener("change",function(e){
+    var m=e.target.closest("[data-m]"); if(m){ if(m.checked)marc[m.dataset.m]=1; else delete marc[m.dataset.m]; desenhar(); }
+  });
+  painel.addEventListener("change",function(e){
+    var f=F[aberto]; if(e.target.dataset.v!=null){ f.set[e.target.dataset.v]=e.target.checked; }
+    if(e.target.name==="modo"){ f.modo=e.target.value; }
+    desenhar();
+  });
+  painel.addEventListener("input",function(e){ if(e.target.id!=="pq") return; var leg=LEG.filter(function(l){return l.campo===aberto;})[0]||{};
+    if(leg.filtro==="texto"){ F[aberto].q=e.target.value.trim(); desenhar(); }
+    else { var q=norm(e.target.value); painel.querySelectorAll("#pl label").forEach(function(l){l.style.display=(!q||norm(l.textContent).indexOf(q)>-1)?"":"none";}); } });
+  painel.addEventListener("click",function(e){
+    if(e.target.id==="pOk"){painel.hidden=true;aberto=null;}
+    if(e.target.id==="pLimpa"){delete F[aberto];painel.hidden=true;aberto=null;desenhar();}
+  });
+  document.addEventListener("click",function(e){ if(!painel.hidden&&!painel.contains(e.target)&&!e.target.closest("[data-f]")){painel.hidden=true;aberto=null;} });
+  document.getElementById("barra").addEventListener("click",function(e){
+    var x=e.target.closest("[data-x]"); if(x){delete F[x.dataset.x];desenhar();return;}
+    if(e.target.id==="limpaTudo"){F={};desenhar();}
+  });
+  function mostrar(refs){
+    var el=document.getElementById("trechos"); refs=refs.filter(Boolean);
+    if(!refs.length){el.innerHTML='<p class="vazio">Marque linhas (caixinha à esquerda) e toque em "Ver trechos", ou toque numa referência da tabela.</p>';return;}
+    var vistos={}; el.innerHTML=refs.filter(function(r){var k=rotulo(r);if(vistos[k])return false;vistos[k]=1;return true;}).map(function(r){
+      return '<div class="passagem"><h3>✝️ '+esc(rotulo(r))+'</h3><div class="vers">'+r.vs.map(function(v){return '<sup>'+v+'</sup>'+esc(BIB[r.livro][r.cap-1][v-1])+" ";}).join("")+'</div></div>';}).join("");
+    el.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  document.getElementById("ver").addEventListener("click",function(){
+    var refs=[]; ROWS.forEach(function(r){ if(marc[r.id]) refs=refs.concat(r._refs); }); mostrar(refs);
+  });
+  document.getElementById("marcarVis").addEventListener("click",function(){ ROWS.filter(passa).forEach(function(r){marc[r.id]=1;}); desenhar(); });
+  document.getElementById("desmarcar").addEventListener("click",function(){ marc={}; desenhar(); mostrar([]); });
+  desenhar(); mostrar([]);
+})();
+</script>
+</body>
+</html>
