@@ -106,5 +106,17 @@ window.legendasEstudo = [
     marca: "#PAGINA", nome: "Página da lição", tipo: "Coluna (rastreio)", emoji: "📄", status: "em teste",
     desc: "Página da revista ou do livro onde está o assunto da anotação. Pode ficar vazia até você informar.",
     sintaxe: "#PAGINA 64", exemplo: "#PAGINA 64"
+  },
+  {
+    id: "ano", forma: "coluna", campo: "ano", filtro: "lista", grupo: "rastreio",
+    marca: "#ANO", nome: "Ano", tipo: "Coluna (rastreio)", emoji: "🗓️", status: "em teste",
+    desc: "Ano do livro ou da revista (por exemplo 2026). Serve para filtrar vários anos de uma vez.",
+    sintaxe: "#ANO 2026", exemplo: "#ANO 2026"
+  },
+  {
+    id: "trimestre", forma: "coluna", campo: "trimestre", filtro: "lista", grupo: "rastreio",
+    marca: "#TRIMESTRE", nome: "Trimestre", tipo: "Coluna (rastreio)", emoji: "📆", status: "em teste",
+    desc: "Trimestre da revista (1T, 2T, 3T ou 4T). Fica vazio em cursos que não são por trimestre.",
+    sintaxe: "#TRIMESTRE 4T", exemplo: "#TRIMESTRE 4T"
   }
 ];

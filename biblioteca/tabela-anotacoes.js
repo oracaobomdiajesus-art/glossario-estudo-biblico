@@ -18,7 +18,7 @@
   function resumo(v){var o=[],i=0;while(i<v.length){var j=i;while(j+1<v.length&&v[j+1]===v[j]+1)j++;o.push(j>i?v[i]+"-"+v[j]:String(v[i]));i=j+1;}return o.join(",");}
   function rotulo(r){return NOME[r.livro]+" "+r.cap+"."+resumo(r.vs);}
   var LEG=window.legendasEstudo||[];
-  var ORDEM=["curso","livro","licao","pagina","pastor","data","chave","alerta","pergunta","ref"];
+  var ORDEM=["curso","livro","ano","trimestre","licao","pagina","pastor","data","chave","alerta","pergunta","ref"];
   var COLS=ORDEM.map(function(c){return LEG.filter(function(l){return l.campo===c;})[0];}).filter(Boolean)
     .filter(function(l){return (CFG.ocultar||[]).indexOf(l.campo)<0;});
   var TODAS=(window.anotacoes||[]).map(function(r){var o=Object.assign({},r);o._refs=(r.ref||[]).map(lerRef).filter(Boolean);return o;});
@@ -29,6 +29,8 @@
   }
   function chaveOrd(c,a){ if(c==="data"){var m=a.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);return m?m[3]+m[2]+m[1]:a;} if(c==="licao"||c==="pagina") return ("0000"+a).slice(-4); return a; }
   var F={}, marc={};
+  // filtros iniciais (ex.: página de estudo abre já filtrada por curso e lição)
+  Object.keys(CFG.preFiltro||{}).forEach(function(c){ var set={}; CFG.preFiltro[c].forEach(function(v){set[String(v)]=true;}); F[c]={set:set,q:"",modo:"OU"}; });
   function passa(r){
     return Object.keys(F).every(function(c){
       var f=F[c],vs=(c==="etiquetas")?(r.etiquetas||[]):vals(r,c);
@@ -63,6 +65,8 @@
       var txt=nome+": "+ks.join(f.modo==="E"?" E ":" ou ")+(f.q?(ks.length?" + ":"")+'contém "'+f.q+'"':"");
       chips.push('<span class="fchip">'+esc(txt)+'<button data-x="'+c+'" aria-label="Remover filtro">×</button></span>'); });
     $("barra").innerHTML='<span class="n">'+vis.length+' de '+ROWS.length+' linhas</span>'+chips.join("")+(chips.length?'<button class="btn sec" id="limpaTudo">Limpar filtros</button>':"");
+    var fr=$("filtrosRapidos");
+    if(fr) fr.innerHTML=COLS.map(function(c){return '<button class="chipf'+(ativo(c.campo)?' ativo':'')+'" data-f="'+c.campo+'">'+esc(c.marca)+' ▾</button>';}).join("")+'<button class="chipf'+(ativo("etiquetas")?' ativo':'')+'" data-f="etiquetas">Etiquetas ▾</button>';
     if(CFG.aoDesenhar) CFG.aoDesenhar(vis,{rotulo:rotulo,BIB:BIB,esc:esc,marc:marc});
   }
   var painel=$("painel"), aberto=null;
@@ -86,6 +90,7 @@
     var b=e.target.closest("[data-f]"); if(b){ if(!painel.hidden&&aberto===b.dataset.f){painel.hidden=true;aberto=null;} else abrirPainel(b.dataset.f,b); return; }
     var rf=e.target.closest("[data-rf]"); if(rf){ var p=rf.dataset.rf.split(":"),r=ROWS.filter(function(x){return x.id===p[0];})[0]; mostrar([r._refs[+p[1]]]); }
   });
+  if($("filtrosRapidos")) $("filtrosRapidos").addEventListener("click",function(e){ var b=e.target.closest("[data-f]"); if(!b) return; if(!painel.hidden&&aberto===b.dataset.f){painel.hidden=true;aberto=null;} else abrirPainel(b.dataset.f,b); });
   $("tab").addEventListener("change",function(e){ var m=e.target.closest("[data-m]"); if(m){ if(m.checked)marc[m.dataset.m]=1; else delete marc[m.dataset.m]; desenhar(); } });
   painel.addEventListener("change",function(e){ var f=F[aberto]; if(e.target.dataset.v!=null) f.set[e.target.dataset.v]=e.target.checked; if(e.target.name==="modo") f.modo=e.target.value; desenhar(); });
   painel.addEventListener("input",function(e){ if(e.target.id!=="pq") return; var leg=LEG.filter(function(l){return l.campo===aberto;})[0]||{};

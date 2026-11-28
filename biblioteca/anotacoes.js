@@ -1,24 +1,24 @@
 // ============================================================
 // ANOTAÇÕES — dataset único (biblioteca central + páginas de estudo)
-// Rastreamento: curso, livro (livro/revista do curso), licao, pagina
+// Rastreamento: curso, livro (livro/revista do curso), ano, trimestre, licao, pagina
 // Colunas: pastor, data, chave, alerta, pergunta, ref (lista)
 // Etiquetas na linha: etiquetas (lista)
 // ref vazia = "aguardando ref" (a biblioteca marca e espera preencher).
 // exemplo:true = linha INVENTADA só para testar os filtros.
 // ============================================================
 (function(){
-var D={curso:"Escola Dominical",livro:"Jovens 4T2026",licao:9};
-function s(id,perg,ref){return {id:id,curso:D.curso,livro:D.livro,licao:D.licao,pagina:"",pergunta:perg,ref:[ref],etiquetas:["#DIALOGOS","#BIBLIA","#SOFRIMENTO"]};}
+var D={curso:"Escola Dominical",livro:"Jovens 4T2026",ano:2026,trimestre:"4T",licao:9};
+function s(id,perg,ref){return {id:id,curso:D.curso,livro:D.livro,ano:D.ano,trimestre:D.trimestre,licao:D.licao,pagina:"",pergunta:perg,ref:[ref],etiquetas:["#DIALOGOS","#BIBLIA","#SOFRIMENTO"]};}
 window.anotacoes=[
   s("sofrimento-1","PORQUE SOFREMOS?","2 Co 1.8,9"),
   s("sofrimento-2","O QUE FAZER DURANTE O SOFRIMENTO?","1 Pe 5.7"),
   s("sofrimento-3","O QUE FAZER DURANTE O SOFRIMENTO?","Fp 4.6-7"),
   s("sofrimento-4","O QUE VEM DEPOIS DO SOFRIMENTO?","Rm 4.18,19"),
   s("sofrimento-5","O QUE VEM DEPOIS DO SOFRIMENTO?","Sl 40.1-3"),
-  {id:"ex-1",exemplo:true,curso:"Escola Dominical",livro:"Jovens 4T2026",licao:9,pagina:64,pastor:["Vinícius Iracet"],data:["01/01/2027"],chave:"Frase-chave de exemplo 1",alerta:"Alerta de exemplo 1",ref:["sl91:1-3"],etiquetas:["#SOFRIMENTO","#PROTEÇÃO"]},
-  {id:"ex-2",exemplo:true,curso:"Escola Dominical",livro:"Jovens 4T2026",licao:9,pagina:66,pastor:["Bruno Leonardo"],data:["01/01/2027"],chave:"Frase-chave de exemplo 2",alerta:"Alerta de exemplo 2",ref:["fp4:6-7"],etiquetas:["#SOFRIMENTO","#ORAÇÃO"]},
-  {id:"ex-3",exemplo:true,curso:"Escola Dominical",livro:"Jovens 4T2026",licao:8,pagina:57,pastor:["Vinícius Iracet","Bruno Leonardo"],data:["08/01/2027"],chave:"Frase-chave de exemplo 3",alerta:"Alerta de exemplo 3",ref:["jo16:33"],etiquetas:["#SOFRIMENTO","#PAZ"]},
-  {id:"ex-4",exemplo:true,curso:"Teologia",livro:"Livro 8",licao:3,pagina:12,pastor:["Bruno Leonardo"],data:["08/01/2027"],chave:"Frase-chave de exemplo 4",alerta:"Alerta de exemplo 4",ref:["Rm 8.28"],etiquetas:["#ESPERANÇA","#BIBLIA"]},
-  {id:"ex-5",exemplo:true,curso:"Escola Dominical",livro:"Jovens 4T2026",licao:9,pagina:65,pastor:["Vinícius Iracet"],data:["01/01/2027"],chave:"Anotação de exemplo sem referência ainda",alerta:"",ref:[],etiquetas:["#SOFRIMENTO"]}
+  {id:"ex-1",exemplo:true,curso:"Escola Dominical",livro:"Jovens 4T2026",ano:2026,trimestre:"4T",licao:9,pagina:64,pastor:["Vinícius Iracet"],data:["01/01/2027"],chave:"Frase-chave de exemplo 1",alerta:"Alerta de exemplo 1",ref:["sl91:1-3"],etiquetas:["#SOFRIMENTO","#PROTEÇÃO"]},
+  {id:"ex-2",exemplo:true,curso:"Escola Dominical",livro:"Jovens 4T2026",ano:2026,trimestre:"4T",licao:9,pagina:66,pastor:["Bruno Leonardo"],data:["01/01/2027"],chave:"Frase-chave de exemplo 2",alerta:"Alerta de exemplo 2",ref:["fp4:6-7"],etiquetas:["#SOFRIMENTO","#ORAÇÃO"]},
+  {id:"ex-3",exemplo:true,curso:"Escola Dominical",livro:"Jovens 4T2026",ano:2026,trimestre:"4T",licao:8,pagina:57,pastor:["Vinícius Iracet","Bruno Leonardo"],data:["08/01/2027"],chave:"Frase-chave de exemplo 3",alerta:"Alerta de exemplo 3",ref:["jo16:33"],etiquetas:["#SOFRIMENTO","#PAZ"]},
+  {id:"ex-4",exemplo:true,curso:"Teologia",livro:"Livro 8",ano:2027,licao:3,pagina:12,pastor:["Bruno Leonardo"],data:["08/01/2027"],chave:"Frase-chave de exemplo 4",alerta:"Alerta de exemplo 4",ref:["Rm 8.28"],etiquetas:["#ESPERANÇA","#BIBLIA"]},
+  {id:"ex-5",exemplo:true,curso:"Escola Dominical",livro:"Jovens 4T2026",ano:2026,trimestre:"4T",licao:9,pagina:65,pastor:["Vinícius Iracet"],data:["01/01/2027"],chave:"Anotação de exemplo sem referência ainda",alerta:"",ref:[],etiquetas:["#SOFRIMENTO"]}
 ];
 })();

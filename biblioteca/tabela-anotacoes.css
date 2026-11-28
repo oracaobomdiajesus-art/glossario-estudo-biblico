@@ -59,3 +59,6 @@ details.pergunta[open]>summary::after{content:"▴"}
 .corpo2{padding:0 13px 10px}
 .meta{font-size:12.5px;color:var(--cinza);margin:0 0 6px}
 .meta b{color:#333}
+.filtros-rapidos{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chipf{border:1px solid var(--linha);background:#fff;color:var(--roxo);border-radius:14px;padding:4px 10px;font-size:12.5px;font-family:ui-monospace,Consolas,monospace;cursor:pointer}
+.chipf.ativo{background:var(--roxo);border-color:var(--roxo);color:#fff}

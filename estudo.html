@@ -9,18 +9,18 @@
 </head>
 <body>
 <header>
-  <h1 id="titulo">Estudo da lição</h1>
-  <p id="sub">Anotações desta lição, com o mesmo formato da biblioteca central.</p>
+  <h1>Página de estudo</h1>
+  <p>Mesmas colunas e filtros da biblioteca central, já filtrados para o que você quer estudar.</p>
 </header>
 <main>
-  <nav class="topo"><select id="seletor" aria-label="Escolher lição"></select><a href="biblioteca.html">📚 Biblioteca</a><a href="legendas.html">📖 Legendas</a></nav>
-  <div class="chips-lic" id="chipsLicao"></div>
+  <nav class="topo"><a href="biblioteca.html">📚 Biblioteca</a><a href="legendas.html">📖 Legendas</a></nav>
+  <div class="filtros-rapidos" id="filtrosRapidos"></div>
+  <div class="barra" id="barra"></div>
   <div class="abas"><button id="aLeitura" class="on">Leitura</button><button id="aTabela">Tabela</button></div>
 
   <section id="vLeitura"><div id="leitura"></div></section>
 
   <section id="vTabela" hidden>
-    <div class="barra" id="barra"></div>
     <div class="tabwrap"><table id="tab"></table></div>
     <div class="barra" style="margin-top:8px">
       <button class="btn" id="ver">Ver trechos das linhas marcadas</button>
@@ -37,35 +37,27 @@
 <script src="biblioteca/anotacoes.js"></script>
 <script>
 (function(){
-  // Qual lição? ?curso=...&livro=...&licao=9  (sem parâmetros: a primeira lição com anotações)
-  var A=window.anotacoes||[], q=new URLSearchParams(location.search);
-  var chaves=[]; A.forEach(function(r){ if(!r.curso||!r.livro||!r.licao) return; var k=[r.curso,r.livro,r.licao].join("|"); if(chaves.indexOf(k)<0) chaves.push(k); });
-  chaves.sort();
-  var atual=q.get("licao")?[q.get("curso")||"",q.get("livro")||"",q.get("licao")].join("|"):(chaves.filter(function(k){return /\|9$/.test(k)&&/Dominical/.test(k);})[0]||chaves[0]||"");
-  var P=atual.split("|"), CURSO=P[0],LIVRO=P[1],LICAO=P[2];
-  var sel=document.getElementById("seletor");
-  sel.innerHTML=chaves.map(function(k){var p=k.split("|");return '<option value="'+encodeURIComponent(k)+'"'+(k===atual?" selected":"")+'>'+p[0]+" · "+p[1]+" · Lição "+p[2]+'</option>';}).join("")||'<option>Nenhuma lição com anotações</option>';
-  sel.addEventListener("change",function(){var p=decodeURIComponent(sel.value).split("|");location.search="?curso="+encodeURIComponent(p[0])+"&livro="+encodeURIComponent(p[1])+"&licao="+encodeURIComponent(p[2]);});
-  document.getElementById("titulo").textContent=CURSO?(CURSO+" · "+LIVRO+" · Lição "+LICAO):"Estudo da lição";
-  document.getElementById("chipsLicao").innerHTML=CURSO?['#CURSO '+CURSO,'#LIVRO '+LIVRO,'#LICAO '+LICAO].map(function(t){return '<span class="tg rast">'+t.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</span>';}).join(""):"";
+  // Filtros iniciais pela URL: ?curso=Teologia&licao=7,8&ano=2026&trimestre=4T  (vários valores separados por vírgula)
+  var q=new URLSearchParams(location.search), pre={}, tem=false;
+  ["curso","livro","ano","trimestre","licao","pagina"].forEach(function(c){ if(q.get(c)){ pre[c]=q.get(c).split(",").map(function(x){return x.trim();}); tem=true; } });
+  if(!tem) pre={curso:["Escola Dominical"],livro:["Jovens 4T2026"],licao:["9"]};
   document.getElementById("aLeitura").onclick=function(){vis("L");}; document.getElementById("aTabela").onclick=function(){vis("T");};
   function vis(w){document.getElementById("vLeitura").hidden=w!=="L";document.getElementById("vTabela").hidden=w!=="T";document.getElementById("aLeitura").className=w==="L"?"on":"";document.getElementById("aTabela").className=w==="T"?"on":"";}
   window.tabelaConfig={
-    filtroBase:function(r){return String(r.curso)===CURSO&&String(r.livro)===LIVRO&&String(r.licao)===LICAO;},
-    ocultar:["curso","livro","licao"],
+    preFiltro:pre,
     aoDesenhar:function(linhas,u){
       var grupos=[],idx={};
       linhas.forEach(function(r){var k=r.pergunta||"(sem pergunta)"; if(!(k in idx)){idx[k]=grupos.length;grupos.push({t:k,l:[]});} grupos[idx[k]].l.push(r);});
       document.getElementById("leitura").innerHTML=grupos.length?grupos.map(function(g){
         return '<details class="pergunta" open><summary>'+u.esc(g.t)+'</summary><div class="corpo2">'+g.l.map(function(r){
-          var meta=[]; if(r.pagina)meta.push("<b>p.</b> "+u.esc(r.pagina)); if(r.pastor&&r.pastor.length)meta.push("<b>Pastor:</b> "+u.esc(r.pastor.join(", "))); if(r.data&&r.data.length)meta.push("<b>Data:</b> "+u.esc(r.data.join(", ")));
+          var meta=[]; if(r.pastor&&r.pastor.length)meta.push("<b>Pastor:</b> "+u.esc(r.pastor.join(", "))); if(r.data&&r.data.length)meta.push("<b>Data:</b> "+u.esc(r.data.join(", ")));
           var h='';
           if(meta.length) h+='<div class="meta">'+meta.join(" · ")+'</div>';
           if(r.chave) h+='<div class="meta"><b>Chave:</b> '+u.esc(r.chave)+'</div>';
           if(r.alerta) h+='<div class="meta"><b>Alerta:</b> '+u.esc(r.alerta)+'</div>';
           if(r._refs.length) h+=r._refs.map(function(x){return '<div class="passagem"><h3>✝️ '+u.esc(u.rotulo(x))+'</h3><div class="vers">'+x.vs.map(function(v){return '<sup>'+v+'</sup>'+u.esc(u.BIB[x.livro][x.cap-1][v-1])+" ";}).join("")+'</div></div>';}).join("");
           else h+='<div class="meta"><span class="aguarda">aguardando ref</span></div>';
-          var rast=['#CURSO '+r.curso,'#LIVRO '+r.livro,'#LICAO '+r.licao].concat(r.pagina?['#PAGINA '+r.pagina]:[]);
+          var rast=[["#CURSO",r.curso],["#LIVRO",r.livro],["#ANO",r.ano],["#TRIMESTRE",r.trimestre],["#LICAO",r.licao],["#PAGINA",r.pagina]].filter(function(x){return x[1]!==undefined&&x[1]!=="";}).map(function(x){return x[0]+" "+x[1];});
           h+='<div class="meta">'+rast.map(function(t){return '<span class="tg rast">'+u.esc(t)+'</span>';}).join("")+(r.etiquetas||[]).map(function(t){return '<span class="tg">'+u.esc(t)+'</span>';}).join("")+(r.exemplo?'<span class="ex">exemplo</span>':'')+'</div>';
           return h;}).join("")+'</div></details>';
       }).join(""):'<p class="vazio">Nenhuma anotação com esses filtros.</p>';
