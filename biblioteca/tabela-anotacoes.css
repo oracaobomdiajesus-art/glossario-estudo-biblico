@@ -62,3 +62,8 @@ details.pergunta[open]>summary::after{content:"▴"}
 .filtros-rapidos{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 .chipf{border:1px solid var(--linha);background:#fff;color:var(--roxo);border-radius:14px;padding:4px 10px;font-size:12.5px;font-family:ui-monospace,Consolas,monospace;cursor:pointer}
 .chipf.ativo{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.rf.on{background:var(--roxo);color:#fff}
+td.trc{min-width:230px;max-width:360px;font-family:Georgia,"Times New Roman",serif;font-size:13.5px}
+td.trc .tr{margin:0 0 6px;padding:5px 8px;border-left:3px solid var(--roxo);background:#fbf9fd;border-radius:0 6px 6px 0}
+td.trc sup{font-family:system-ui,sans-serif;font-weight:700;color:var(--roxo);font-size:.68em;margin-right:2px}
+.passagem .meta{margin:0 0 4px}

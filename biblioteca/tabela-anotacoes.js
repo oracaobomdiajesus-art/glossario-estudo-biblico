@@ -28,7 +28,7 @@
     var v=r[campo]; if(v==null||v==="") return []; return Array.isArray(v)?v.map(String):[String(v)];
   }
   function chaveOrd(c,a){ if(c==="data"){var m=a.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);return m?m[3]+m[2]+m[1]:a;} if(c==="licao"||c==="pagina") return ("0000"+a).slice(-4); return a; }
-  var F={}, marc={};
+  var F={}, marc={}, selRef={}, extras=[];
   // filtros iniciais (ex.: página de estudo abre já filtrada por curso e lição)
   Object.keys(CFG.preFiltro||{}).forEach(function(c){ var set={}; CFG.preFiltro[c].forEach(function(v){set[String(v)]=true;}); F[c]={set:set,q:"",modo:"OU"}; });
   function passa(r){
@@ -44,15 +44,16 @@
   function $(id){return document.getElementById(id);}
   function desenhar(){
     var vis=ROWS.filter(passa), h='<thead><tr><th class="sel"></th>';
-    COLS.forEach(function(c){h+='<th class="'+(c.grupo==="rastreio"?"rast":"")+'"><span class="mk">'+esc(c.marca)+'</span><button class="fb'+(ativo(c.campo)?' ativo':'')+'" data-f="'+c.campo+'">▾</button></th>';});
+    COLS.forEach(function(c){h+='<th class="'+(c.grupo==="rastreio"?"rast":"")+'"><span class="mk">'+esc(c.marca)+'</span><button class="fb'+(ativo(c.campo)?' ativo':'')+'" data-f="'+c.campo+'">▾</button></th>'+(c.campo==="ref"?'<th><span class="mk">✝️ TRECHO</span></th>':'');});
     h+='<th><span class="mk">Etiquetas</span><button class="fb'+(ativo("etiquetas")?' ativo':'')+'" data-f="etiquetas">▾</button></th></tr></thead><tbody>';
     vis.forEach(function(r){
-      h+='<tr'+(marc[r.id]?' class="marcada"':'')+'><td class="sel"><input type="checkbox" data-m="'+r.id+'"'+(marc[r.id]?' checked':'')+' aria-label="Marcar linha"></td>';
+      h+='<tr'+(marcada(r)?' class="marcada"':'')+'><td class="sel"><input type="checkbox" data-m="'+r.id+'"'+(marcada(r)?' checked':'')+' aria-label="Marcar linha"></td>';
       COLS.forEach(function(c){
         var t;
-        if(c.campo==="ref") t=r._refs.length?r._refs.map(function(x,i){return '<span class="rf" data-rf="'+r.id+':'+i+'">'+esc(rotulo(x))+'</span>';}).join(""):'<span class="aguarda">aguardando ref</span>';
+        if(c.campo==="ref") t=r._refs.length?r._refs.map(function(x,i){return '<span class="rf'+(selRef[r.id+":"+i]?' on':'')+'" data-rf="'+r.id+':'+i+'">'+esc(rotulo(x))+'</span>';}).join(""):'<span class="aguarda">aguardando ref</span>';
         else t=vals(r,c.campo).map(esc).join(", ");
         h+='<td>'+t+'</td>';
+        if(c.campo==="ref") h+='<td class="trc">'+textoSel(r)+'</td>';
       });
       h+='<td>'+(r.etiquetas||[]).map(function(t){return '<span class="tg">'+esc(t)+'</span>';}).join("")+(r.exemplo?'<span class="ex">exemplo</span>':'')+'</td></tr>';
     });
@@ -67,6 +68,7 @@
     $("barra").innerHTML='<span class="n">'+vis.length+' de '+ROWS.length+' linhas</span>'+chips.join("")+(chips.length?'<button class="btn sec" id="limpaTudo">Limpar filtros</button>':"");
     var fr=$("filtrosRapidos");
     if(fr) fr.innerHTML=COLS.map(function(c){return '<button class="chipf'+(ativo(c.campo)?' ativo':'')+'" data-f="'+c.campo+'">'+esc(c.marca)+' ▾</button>';}).join("")+'<button class="chipf'+(ativo("etiquetas")?' ativo':'')+'" data-f="etiquetas">Etiquetas ▾</button>';
+    painelTrechos();
     if(CFG.aoDesenhar) CFG.aoDesenhar(vis,{rotulo:rotulo,BIB:BIB,esc:esc,marc:marc});
   }
   var painel=$("painel"), aberto=null;
@@ -88,31 +90,54 @@
   }
   $("tab").addEventListener("click",function(e){
     var b=e.target.closest("[data-f]"); if(b){ if(!painel.hidden&&aberto===b.dataset.f){painel.hidden=true;aberto=null;} else abrirPainel(b.dataset.f,b); return; }
-    var rf=e.target.closest("[data-rf]"); if(rf){ var p=rf.dataset.rf.split(":"),r=ROWS.filter(function(x){return x.id===p[0];})[0]; mostrar([r._refs[+p[1]]]); }
+    var rf=e.target.closest("[data-rf]"); if(rf){ var k=rf.dataset.rf, rid=k.split(":")[0]; if(selRef[k]) delete selRef[k]; else selRef[k]=1;
+      var rr=ROWS.filter(function(x){return x.id===rid;})[0]; var alg=rr._refs.some(function(x,i){return selRef[rid+":"+i];}); if(alg) marc[rid]=1; else delete marc[rid]; desenhar(); }
   });
   if($("filtrosRapidos")) $("filtrosRapidos").addEventListener("click",function(e){ var b=e.target.closest("[data-f]"); if(!b) return; if(!painel.hidden&&aberto===b.dataset.f){painel.hidden=true;aberto=null;} else abrirPainel(b.dataset.f,b); });
-  $("tab").addEventListener("change",function(e){ var m=e.target.closest("[data-m]"); if(m){ if(m.checked)marc[m.dataset.m]=1; else delete marc[m.dataset.m]; desenhar(); } });
+  $("tab").addEventListener("change",function(e){ var m=e.target.closest("[data-m]"); if(!m) return; var rid=m.dataset.m, rr=ROWS.filter(function(x){return x.id===rid;})[0];
+    if(m.checked){ marc[rid]=1; rr._refs.forEach(function(x,i){selRef[rid+":"+i]=1;}); } else { delete marc[rid]; rr._refs.forEach(function(x,i){delete selRef[rid+":"+i];}); } desenhar(); });
   painel.addEventListener("change",function(e){ var f=F[aberto]; if(e.target.dataset.v!=null) f.set[e.target.dataset.v]=e.target.checked; if(e.target.name==="modo") f.modo=e.target.value; desenhar(); });
   painel.addEventListener("input",function(e){ if(e.target.id!=="pq") return; var leg=LEG.filter(function(l){return l.campo===aberto;})[0]||{};
     if(leg.filtro==="texto"){ F[aberto].q=e.target.value.trim(); desenhar(); }
     else { var q=norm(e.target.value); painel.querySelectorAll("#pl label").forEach(function(l){l.style.display=(!q||norm(l.textContent).indexOf(q)>-1)?"":"none";}); } });
   painel.addEventListener("click",function(e){ if(e.target.id==="pOk"){painel.hidden=true;aberto=null;} if(e.target.id==="pLimpa"){delete F[aberto];painel.hidden=true;aberto=null;desenhar();} });
   document.addEventListener("click",function(e){ if(!painel.hidden&&!painel.contains(e.target)&&!e.target.closest("[data-f]")){painel.hidden=true;aberto=null;} });
+  $("trechos").addEventListener("click",function(e){ var b=e.target.closest("[data-xx]"); if(!b) return; extras=extras.filter(function(x){return rotulo(x)!==b.dataset.xx;}); desenhar(); });
   $("barra").addEventListener("click",function(e){ var x=e.target.closest("[data-x]"); if(x){delete F[x.dataset.x];desenhar();return;} if(e.target.id==="limpaTudo"){F={};desenhar();} });
-  function mostrar(refs){
-    var el=$("trechos"); refs=refs.filter(Boolean);
-    if(!refs.length){el.innerHTML='<p class="vazio">Marque linhas (caixinha à esquerda) e toque em "Ver trechos", ou toque numa referência da tabela.</p>';return;}
-    var vistos={}; el.innerHTML=refs.filter(function(r){var k=rotulo(r);if(vistos[k])return false;vistos[k]=1;return true;}).map(function(r){
-      return '<div class="passagem"><h3>✝️ '+esc(rotulo(r))+'</h3><div class="vers">'+r.vs.map(function(v){return '<sup>'+v+'</sup>'+esc(BIB[r.livro][r.cap-1][v-1])+" ";}).join("")+'</div></div>';}).join("");
-    el.scrollIntoView({behavior:"smooth",block:"nearest"});
+  function marcada(r){ return !!marc[r.id]; }
+  function versos(x){return x.vs.map(function(v){return '<sup>'+v+'</sup>'+esc(BIB[x.livro][x.cap-1][v-1])+" ";}).join("");}
+  function textoSel(r){
+    return r._refs.map(function(x,i){ return selRef[r.id+":"+i]?'<div class="tr"><b>'+esc(rotulo(x))+'</b> '+versos(x)+'</div>':""; }).join("");
   }
-  $("ver").addEventListener("click",function(){ var refs=[]; ROWS.forEach(function(r){ if(marc[r.id]) refs=refs.concat(r._refs); }); mostrar(refs); });
-  $("marcarVis").addEventListener("click",function(){ ROWS.filter(passa).forEach(function(r){marc[r.id]=1;}); desenhar(); });
-  $("desmarcar").addEventListener("click",function(){ marc={}; desenhar(); mostrar([]); });
+  function campo(rot,v){ return v?'<div class="meta"><b>'+rot+':</b> '+esc(v)+'</div>':""; }
+  function cartao(r,x){
+    var h='<div class="passagem">';
+    if(r.pergunta) h+='<div class="meta">❓ <b>'+esc(r.pergunta)+'</b></div>';
+    h+=x?'<h3>✝️ '+esc(rotulo(x))+'</h3><div class="vers">'+versos(x)+'</div>':'<h3><span class="aguarda">aguardando ref</span></h3>';
+    var mm=[]; if(r.pastor&&r.pastor.length)mm.push("<b>Pastor:</b> "+esc(r.pastor.join(", "))); if(r.data&&r.data.length)mm.push("<b>Data:</b> "+esc(r.data.join(", ")));
+    if(mm.length) h+='<div class="meta">'+mm.join(" · ")+'</div>';
+    h+=campo("Chave",r.chave)+campo("Alerta",r.alerta)+campo("Resposta central",r.respcent)+campo("Definição",r.df)+campo("Nota",r.nota)+campo("Tarefa",r.task);
+    var rast=[["#CURSO",r.curso],["#LIVRO",r.livro],["#ANO",r.ano],["#TRIMESTRE",r.trimestre],["#LICAO",r.licao],["#PAGINA",r.pagina]].filter(function(z){return z[1]!==undefined&&z[1]!=="";}).map(function(z){return z[0]+" "+z[1];});
+    h+='<div class="meta">'+rast.map(function(t){return '<span class="tg rast">'+esc(t)+'</span>';}).join("")+(r.etiquetas||[]).map(function(t){return '<span class="tg">'+esc(t)+'</span>';}).join("")+(r.exemplo?'<span class="ex">exemplo</span>':'')+'</div></div>';
+    return h;
+  }
+  function painelTrechos(){
+    var el=$("trechos"), h="";
+    extras.forEach(function(x){ h+='<div class="passagem"><h3>✝️ '+esc(rotulo(x))+' <button class="btn sec" data-xx="'+esc(rotulo(x))+'" style="padding:1px 8px">×</button></h3><div class="vers">'+versos(x)+'</div></div>'; });
+    ROWS.forEach(function(r){
+      if(!marc[r.id]) return;
+      if(!r._refs.length){ h+=cartao(r,null); return; }
+      r._refs.forEach(function(x,i){ if(selRef[r.id+":"+i]) h+=cartao(r,x); });
+    });
+    el.innerHTML=h||'<p class="vazio">Marque linhas (caixinha à esquerda) ou toque numa referência da tabela: o trecho aparece na coluna ✝️ TRECHO e aqui embaixo, com as marcações e etiquetas.</p>';
+  }
+  function mostrar(){ desenhar(); }
+  $("marcarVis").addEventListener("click",function(){ ROWS.filter(passa).forEach(function(r){marc[r.id]=1;r._refs.forEach(function(x,i){selRef[r.id+":"+i]=1;});}); desenhar(); });
+  $("desmarcar").addEventListener("click",function(){ marc={}; selRef={}; extras=[]; desenhar(); });
   if($("abrir")){
-    var abrir=function(){ var r=lerRef($("livre").value); if(!r){$("msg").textContent="Não entendi essa referência. Use o formato Livro cap.vers, por exemplo Rm 8.28.";return;} $("msg").textContent=""; mostrar([r]); $("livre").value=""; };
+    var abrir=function(){ var r=lerRef($("livre").value); if(!r){$("msg").textContent="Não entendi essa referência. Use o formato Livro cap.vers, por exemplo Rm 8.28.";return;} $("msg").textContent=""; if(!extras.some(function(e){return rotulo(e)===rotulo(r);})) extras.push(r); $("livre").value=""; desenhar(); };
     $("abrir").addEventListener("click",abrir); $("livre").addEventListener("keydown",function(e){if(e.key==="Enter")abrir();});
   }
   window.AnotTabela={linhasBase:ROWS,todas:TODAS,desenhar:desenhar,rotulo:rotulo,esc:esc};
-  desenhar(); mostrar([]);
+  desenhar();
 })();
