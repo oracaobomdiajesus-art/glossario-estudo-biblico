@@ -150,10 +150,10 @@ window.legendasEstudo = [
     sintaxe: "#PL: palavra", exemplo: "#PL: Ortodoxia  #PL: Ortopraxia"
   },
   {
-    id: "pg", forma: "coluna", campo: "pg", filtro: "texto",
-    marca: "#PG", nome: "#PG (significado a confirmar)", tipo: "Coluna", emoji: "❔", status: "a confirmar",
-    desc: "Aparece nas notas da Lição 10 seguido de um título de tópico (Como aprender a discernir). O significado da sigla ainda não foi definido; por enquanto guarda o texto por extenso e filtra por busca.",
-    sintaxe: "#PG: texto por extenso", exemplo: "#PG: Como aprender a discernir"
+    id: "pg", forma: "coluna", campo: "pg", filtro: "lista",
+    marca: "#PG", nome: "Pergunta da biblioteca (#PG)", tipo: "Coluna", emoji: "🗂️", status: "em uso",
+    desc: "Pergunta que entra na biblioteca de perguntas: uma pergunta que você vai estudar várias vezes e responder de formas diferentes. O texto da pergunta fica por extenso; o filtro é por lista, então ao escolher a pergunta aparecem todas as respostas dadas a ela, em lições e cursos diferentes.",
+    sintaxe: "#PG: texto da pergunta", exemplo: "#PG: Como aprender a discernir"
   },
   {
     id: "tabela", forma: "etiqueta",
