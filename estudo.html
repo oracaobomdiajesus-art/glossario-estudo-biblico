@@ -35,6 +35,8 @@ table.cmp{border-collapse:collapse;width:100%;margin:0 0 10px;background:#fff}ta
 </main>
 <div class="painel" id="painel" hidden></div>
 <script src="biblioteca/biblia-almeida.js"></script>
+<script src="biblioteca/ref-util.js"></script>
+<script src="biblioteca/acoes-trecho.js" data-widget="1"></script>
 <script src="biblioteca/legendas-estudo.js"></script>
 <script src="biblioteca/anotacoes.js"></script>
 <script>
@@ -70,7 +72,7 @@ table.cmp{border-collapse:collapse;width:100%;margin:0 0 10px;background:#fff}ta
           if(r.df&&!r.defs) h+='<div class="meta"><b>Definição:</b> '+u.esc(r.df)+'</div>';
           if(r.nota) h+='<div class="meta"><b>Nota:</b> '+u.esc(r.nota)+'</div>';
           if(r.task) h+='<div class="meta"><b>Tarefa:</b> '+u.esc(r.task)+'</div>';
-          if(r._refs.length) h+=r._refs.map(function(x){return '<div class="passagem"><h3>✝️ '+u.esc(u.rotulo(x))+' <a href="biblia.html?ref='+encodeURIComponent(u.rotulo(x))+'" style="font-size:12px;font-weight:400">ver no capítulo →</a></h3><div class="vers">'+x.vs.map(function(v){return '<sup>'+v+'</sup>'+u.esc(u.BIB[x.livro][x.cap-1][v-1])+" ";}).join("")+'</div></div>';}).join("");
+          if(r._refs.length) h+=r._refs.map(function(x){return '<div class="passagem"><h3>✝️ '+u.esc(u.rotulo(x))+''+(window.AcoesTrecho?AcoesTrecho.barra(u.rotulo(x)):'')+'</h3><div class="vers">'+x.vs.map(function(v){return '<sup>'+v+'</sup>'+u.esc(u.BIB[x.livro][x.cap-1][v-1])+" ";}).join("")+'</div></div>';}).join("");
           else h+='<div class="meta"><span class="aguarda">aguardando ref</span></div>';
           var rast=[["#CURSO",r.curso],["#LIVRO",r.livro],["#ANO",r.ano],["#TRIMESTRE",r.trimestre],["#LICAO",r.licao],["#PAGINA",r.pagina]].filter(function(x){return x[1]!==undefined&&x[1]!=="";}).map(function(x){return x[0]+" "+x[1];});
           h+='<div class="meta">'+rast.map(function(t){return '<span class="tg rast">'+u.esc(t)+'</span>';}).join("")+(r.etiquetas||[]).map(function(t){return '<span class="tg">'+u.esc(t)+'</span>';}).join("")+(r.exemplo?'<span class="ex">exemplo</span>':'')+'</div>';

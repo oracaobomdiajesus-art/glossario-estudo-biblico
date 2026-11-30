@@ -34,13 +34,13 @@
   <div class="sel2">
     <select id="livro" aria-label="Livro"></select>
     <select id="cap" aria-label="Capítulo"></select>
-    <input id="ir" type="text" placeholder="Ir para: Rm 8.28" autocapitalize="none" style="flex:1;min-width:140px">
+    <input id="ir" type="text" placeholder="🔎 Pesquisar trecho: Rm 8.28 ou Salmos 91.1-3" autocapitalize="none" style="flex:1;min-width:140px">
   </div>
   <div class="msg" id="msg"></div>
   <h2 id="tit"></h2>
   <div class="evs" id="evs"></div>
   <div class="cap" id="texto"></div>
-  <div class="barra" style="margin-top:8px"><button class="btn sec" id="limpa">Desmarcar versículos</button></div>
+  <div class="barra" style="margin-top:8px"><button class="btn sec" id="copia">📋 Copiar versículos marcados</button> <button class="btn sec" id="limpa">Desmarcar versículos</button></div>
   <h2>Anotações dos versículos marcados</h2>
   <div id="anots"><p class="vazio">Toque num versículo para ver as anotações dele.</p></div>
   <h2>Capítulos que já têm anotações</h2>
@@ -103,6 +103,14 @@
       return '<div class="passagem ant">'+meta(r)+'<div class="meta">📖 Cita: '+esc(cit)+'</div><div class="meta">'+rastro(r)+(r.etiquetas||[]).map(function(t){return '<span class="tg">'+esc(t)+'</span>';}).join("")+(r.exemplo?'<span class="ex">exemplo</span>':'')+'</div><div class="meta go"><a href="'+link+'">Abrir na página de estudo desta lição →</a></div></div>';}).join("");
   }
   $("texto").addEventListener("click",function(e){var s=e.target.closest(".v"); if(!s) return; var k=s.dataset.k; sel[k]=!sel[k]; s.classList.toggle("on",!!sel[k]); lista();});
+  $("copia").onclick=function(){
+    var ks=Object.keys(sel).filter(function(k){return sel[k];}); if(!ks.length){$("msg").textContent="Toque nos versículos que quer copiar."; return;} $("msg").textContent="";
+    var g={}; ks.forEach(function(k){var p=k.split("|"),gk=p[0]+"|"+p[1]; (g[gk]=g[gk]||[]).push(+p[2]);});
+    var t=Object.keys(g).sort(function(a,b){var A=a.split("|"),B=b.split("|");return livros.indexOf(A[0])-livros.indexOf(B[0])||A[1]-B[1];}).map(function(gk){var p=gk.split("|"),vs=g[gk].sort(function(a,b){return a-b;});
+      return U.rotulo({livro:p[0],cap:+p[1],vs:vs})+"\n"+vs.map(function(v){return v+" "+BIB[p[0]][p[1]-1][v-1];}).join("\n");}).join("\n\n");
+    var b=this, ok=function(){var o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent="✓ Copiado";setTimeout(function(){b.textContent=o;},1500);};
+    if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok); else {var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){} document.body.removeChild(a);ok();}
+  };
   $("limpa").onclick=function(){sel={};desenha();};
   $("livro").onchange=function(){cur.livro=this.value;cur.cap=1;desenha();};
   $("cap").onchange=function(){cur.cap=+this.value;desenha();};

@@ -621,6 +621,8 @@
 </div>
 
 <script src="biblioteca/biblia-almeida.js"></script>
+<script src="biblioteca/ref-util.js"></script>
+<script src="biblioteca/acoes-trecho.js" data-widget="1"></script>
 <script src="biblioteca/periodos-biblicos.js"></script>
 <script src="biblioteca/periodos-seculares.js"></script>
 <script src="biblioteca/periodos-humanidade.js"></script>
@@ -1898,7 +1900,7 @@ async function buscarTodosVersiculos(refsUnicas, somenteFalhas = false) {
     el.classList.remove('loading');
     if (texto) {
       el.classList.add('ok');
-      el.innerHTML = `<strong>✝️ ${item.referencia}:</strong><br>${textoComVerMais(texto)}`;
+      el.innerHTML = `<strong>✝️ ${item.referencia}:</strong>${window.AcoesTrecho?AcoesTrecho.barra(item.referencia):''}<br>${textoComVerMais(texto)}`;
     } else {
       el.innerHTML = `<em style="color:#c62828;">Não encontrado na Bíblia local nem na bible-api.com.</em>
         <br><button onclick="tentarComIA('${item.id}')" style="margin-top:6px;font-size:12px;padding:4px 10px;background:#3b5e3b;color:#fff;border:none;border-radius:4px;cursor:pointer;">🆘 Tentar com IA (Groq/Mistral)</button>`;
@@ -1924,7 +1926,7 @@ async function tentarComIA(id) {
   el.classList.remove('loading');
   if (texto) {
     el.classList.add('ok');
-    el.innerHTML = `<strong>✝️ ${item.referencia} <span style="font-size:11px;color:#999;font-weight:400;">(via IA)</span>:</strong><br>${textoComVerMais(texto)}`;
+    el.innerHTML = `<strong>✝️ ${item.referencia} <span style="font-size:11px;color:#999;font-weight:400;">(via IA)</span>:</strong>${window.AcoesTrecho?AcoesTrecho.barra(item.referencia):''}<br>${textoComVerMais(texto)}`;
   } else {
     el.innerHTML = `<em style="color:#c62828;">A IA também não conseguiu buscar. Verifique as chaves configuradas.</em>
       <br><button onclick="tentarComIA('${id}')" style="margin-top:6px;font-size:12px;padding:4px 10px;background:#3b5e3b;color:#fff;border:none;border-radius:4px;cursor:pointer;">🆘 Tentar novamente com IA</button>`;

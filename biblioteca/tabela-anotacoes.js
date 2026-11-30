@@ -113,7 +113,7 @@
   function cartao(r,x){
     var h='<div class="passagem">';
     if(r.pergunta) h+='<div class="meta">❓ <b>'+esc(r.pergunta)+'</b></div>';
-    h+=x?'<h3>✝️ '+esc(rotulo(x))+'</h3><div class="vers">'+versos(x)+'</div>':'<h3><span class="aguarda">aguardando ref</span></h3>';
+    h+=x?'<h3>✝️ '+esc(rotulo(x))+(window.AcoesTrecho?' '+AcoesTrecho.barra(rotulo(x)):'')+'</h3><div class="vers">'+versos(x)+'</div>':'<h3><span class="aguarda">aguardando ref</span></h3>';
     var mm=[]; if(r.pastor&&r.pastor.length)mm.push("<b>Pastor:</b> "+esc(r.pastor.join(", "))); if(r.data&&r.data.length)mm.push("<b>Data:</b> "+esc(r.data.join(", ")));
     if(mm.length) h+='<div class="meta">'+mm.join(" · ")+'</div>';
     h+=campo("Chave",r.chave)+campo("Alerta",r.alerta)+campo("Resposta central",r.respcent)+campo("Definição",r.df)+campo("Nota",r.nota)+campo("Tarefa",r.task);
@@ -123,7 +123,7 @@
   }
   function painelTrechos(){
     var el=$("trechos"), h="";
-    extras.forEach(function(x){ h+='<div class="passagem"><h3>✝️ '+esc(rotulo(x))+' <button class="btn sec" data-xx="'+esc(rotulo(x))+'" style="padding:1px 8px">×</button></h3><div class="vers">'+versos(x)+'</div></div>'; });
+    extras.forEach(function(x){ h+='<div class="passagem"><h3>✝️ '+esc(rotulo(x))+(window.AcoesTrecho?' '+AcoesTrecho.barra(rotulo(x)):'')+' <button class="btn sec" data-xx="'+esc(rotulo(x))+'" style="padding:1px 8px">×</button></h3><div class="vers">'+versos(x)+'</div></div>'; });
     ROWS.forEach(function(r){
       if(!marc[r.id]) return;
       if(!r._refs.length){ h+=cartao(r,null); return; }
