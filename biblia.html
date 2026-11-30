@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bíblia com anotações · Glossário Bíblico</title>
+<title>Bíblia de estudo · Glossário Bíblico</title>
 <link rel="stylesheet" href="biblioteca/tabela-anotacoes.css">
 <style>
 .sel2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
@@ -26,11 +26,11 @@
 </head>
 <body>
 <header>
-  <h1>Bíblia com anotações</h1>
-  <p>Abra um capítulo: os versículos que têm anotação ficam marcados. Toque num versículo para ver tudo o que foi anotado sobre ele, em qualquer lição ou curso.</p>
+  <h1>Bíblia de estudo</h1>
+  <p>Abra um capítulo ou pesquise um trecho. Aparecem os títulos de seção e os eventos de cada capítulo. Toque nos versículos para copiar.</p>
 </header>
 <main>
-  <nav class="topo"><a href="estudo.html">Páginas de estudo</a><a href="biblioteca.html">Biblioteca (tabela)</a><a href="legendas.html">Legendas</a></nav>
+  <nav class="topo"><a href="estudo.html">Páginas de estudo</a><a href="biblia-pessoal.html">Bíblia pessoal</a><a href="biblioteca.html">Biblioteca (tabela)</a><a href="legendas.html">Legendas</a></nav>
   <div class="sel2">
     <select id="livro" aria-label="Livro"></select>
     <select id="cap" aria-label="Capítulo"></select>
@@ -41,31 +41,16 @@
   <div class="evs" id="evs"></div>
   <div class="cap" id="texto"></div>
   <div class="barra" style="margin-top:8px"><button class="btn sec" id="copia">📋 Copiar versículos marcados</button> <button class="btn sec" id="limpa">Desmarcar versículos</button></div>
-  <h2>Anotações dos versículos marcados</h2>
-  <div id="anots"><p class="vazio">Toque num versículo para ver as anotações dele.</p></div>
-  <h2>Capítulos que já têm anotações</h2>
-  <div class="idx" id="indice"></div>
 </main>
 <script src="biblioteca/biblia-almeida.js"></script>
 <script src="biblioteca/ref-util.js"></script>
-<script src="biblioteca/legendas-estudo.js"></script>
-<script src="biblioteca/anotacoes.js"></script>
 <script src="biblioteca/contexto-biblia.js"></script>
-<script src="biblioteca/tags-versiculos.js"></script>
 <script>
 (function(){
   var U=window.RefUtil, BIB=U.BIB, esc=U.esc, $=function(i){return document.getElementById(i);};
-  // índice: livro|cap|verso -> [linhas]
-  var IDX={}, CAPS={}, SEMREF=0;
-  window.anotacoes.forEach(function(r){
-    var refs=(r.ref||[]).map(U.lerRef).filter(Boolean);
-    if(!refs.length){SEMREF++;return;}
-    refs.forEach(function(x){ var ck=x.livro+"|"+x.cap; CAPS[ck]=(CAPS[ck]||0)+1;
-      x.vs.forEach(function(v){ var k=ck+"|"+v; (IDX[k]=IDX[k]||[]); if(IDX[k].indexOf(r)<0) IDX[k].push(r); }); });
-  });
+  var IDX={}, CAPS={};
   var CTX=window.contextoBiblia||{titulos:[],eventos:[]};
   var TIT={}; CTX.titulos.forEach(function(t){var k=t[0]+"|"+t[1]+"|"+t[2]; (TIT[k]=TIT[k]||[]).push(t[4]);});
-  var VTAG={}; Object.keys(window.bancoTagsVersiculos||{}).forEach(function(k){var x=U.lerRef(k); if(!x) return; var tg=window.bancoTagsVersiculos[k].tags; x.vs.forEach(function(v){var kk=x.livro+"|"+x.cap+"|"+v; (VTAG[kk]=VTAG[kk]||[]).push({ref:k,tags:tg});});});
   var livros=Object.keys(U.NOME).filter(function(k){return BIB[k];});
   $("livro").innerHTML=livros.map(function(k){return '<option value="'+k+'">'+esc(U.NOME[k])+'</option>';}).join("");
   var cur={livro:"mt",cap:5}, sel={};
@@ -80,28 +65,7 @@
       return (ts?ts.map(function(x){return '<span class="stit">📑 '+esc(x)+'</span>';}).join(""):'')+'<span class="v'+(n?' tem':'')+(sel[k]?' on':'')+'" data-k="'+k+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(t)+(n?'<span class="n">📌'+n+'</span>':'')+'</span> ';}).join("");
     lista();
   }
-  function rastro(r){return [["#CURSO",r.curso],["#LIVRO",r.livro],["#ANO",r.ano],["#TRIMESTRE",r.trimestre],["#LICAO",r.licao],["#PAGINA",r.pagina]].filter(function(x){return x[1]!==undefined&&x[1]!=="";}).map(function(x){return '<span class="tg rast">'+esc(x[0]+" "+x[1])+'</span>';}).join("");}
-  function meta(r){var h="",c=function(t,v){return v?'<div class="meta"><b>'+t+':</b> '+esc(v)+'</div>':"";};
-    if(r.pergunta) h+='<div class="meta">❓ <b>'+esc(r.pergunta)+'</b></div>'; else if(r.pg) h+='<div class="meta">❓ <b>'+esc(r.pg)+'</b> (#PG)</div>'; else if(r.temPerg) h+='<div class="meta">❓ dúvida (#?)</div>';
-    if(r.pastor&&r.pastor.length) h+='<div class="meta"><b>Pastor:</b> '+esc(r.pastor.join(", "))+(r.data&&r.data.length?' · <b>Data:</b> '+esc(r.data.join(", ")):'')+'</div>';
-    h+=c("Chave",r.chave)+c("Alerta",r.alerta)+c("Resposta central",r.respcent)+c("Nota",r.nota)+c("Tarefa",r.task);
-    if(r.palavra&&r.palavra.length) h+='<div class="meta"><b>Palavras:</b> '+r.palavra.map(function(p){return '<span class="tg">'+esc(p)+'</span>';}).join("")+'</div>';
-    if(r.defs&&r.defs.length) h+=r.defs.map(function(d){return '<div class="meta"><b>'+esc(d[0])+':</b> '+esc(d[1])+'</div>';}).join(""); else h+=c("Definição",r.df);
-    return h;}
-  function lista(){
-    var ks=Object.keys(sel).filter(function(k){return sel[k];}), vistos=[], itens=[];
-    ks.sort(function(a,b){var A=a.split("|"),B=b.split("|");return livros.indexOf(A[0])-livros.indexOf(B[0])||A[1]-B[1]||A[2]-B[2];});
-    ks.forEach(function(k){var p=k.split("|"); (IDX[k]||[]).forEach(function(r){ var i=vistos.indexOf(r); if(i<0){vistos.push(r);itens.push({r:r,vs:[k]});} else itens[i].vs.push(k); }); });
-    if(!ks.length){ $("anots").innerHTML='<p class="vazio">Toque num versículo para ver as anotações dele.</p>'; return; }
-    var tgs=[]; ks.forEach(function(k){(VTAG[k]||[]).forEach(function(o){ if(tgs.indexOf(o.ref)<0) tgs.push(o.ref); });});
-    var tgh=tgs.length?'<div class="passagem ant"><div class="meta"><b>🏷️ Tags do versículo (banco do site):</b></div>'+tgs.map(function(r){var o=window.bancoTagsVersiculos[r];return '<div class="meta"><b>'+esc(r.replace(/^(\S+)/,function(a){return a;}))+':</b> '+esc(o.tags)+'</div>';}).join("")+'</div>':'';
-    var cab=tgh+'<div class="meta">Versículos marcados: '+ks.map(function(k){var p=k.split("|");return esc(U.NOME[p[0]]+" "+p[1]+"."+p[2]);}).join(", ")+'</div>';
-    if(!itens.length){ $("anots").innerHTML=cab+'<p class="vazio">Nenhuma anotação cita esses versículos ainda.</p>'; return; }
-    $("anots").innerHTML=cab+itens.map(function(it){var r=it.r;
-      var cit=(r.ref||[]).map(U.lerRef).filter(Boolean).map(U.rotulo).join(" · ");
-      var link='estudo.html?curso='+encodeURIComponent(r.curso||"")+'&livro='+encodeURIComponent(r.livro||"")+'&licao='+encodeURIComponent(r.licao||"");
-      return '<div class="passagem ant">'+meta(r)+'<div class="meta">📖 Cita: '+esc(cit)+'</div><div class="meta">'+rastro(r)+(r.etiquetas||[]).map(function(t){return '<span class="tg">'+esc(t)+'</span>';}).join("")+(r.exemplo?'<span class="ex">exemplo</span>':'')+'</div><div class="meta go"><a href="'+link+'">Abrir na página de estudo desta lição →</a></div></div>';}).join("");
-  }
+  function lista(){}
   $("texto").addEventListener("click",function(e){var s=e.target.closest(".v"); if(!s) return; var k=s.dataset.k; sel[k]=!sel[k]; s.classList.toggle("on",!!sel[k]); lista();});
   $("copia").onclick=function(){
     var ks=Object.keys(sel).filter(function(k){return sel[k];}); if(!ks.length){$("msg").textContent="Toque nos versículos que quer copiar."; return;} $("msg").textContent="";
@@ -116,9 +80,6 @@
   $("cap").onchange=function(){cur.cap=+this.value;desenha();};
   function ir(t){var x=U.lerRef(t); if(!x){$("msg").textContent="Não entendi essa referência. Use o formato Livro cap.vers, por exemplo Rm 8.28."; return;} $("msg").textContent=""; cur={livro:x.livro,cap:x.cap}; sel={}; x.vs.forEach(function(v){sel[x.livro+"|"+x.cap+"|"+v]=true;}); desenha(); var el=document.querySelector(".v.on"); if(el) el.scrollIntoView({block:"center"});}
   $("ir").addEventListener("keydown",function(e){if(e.key==="Enter")ir(this.value);});
-  // índice de capítulos anotados
-  $("indice").innerHTML=Object.keys(CAPS).sort(function(a,b){var A=a.split("|"),B=b.split("|");return livros.indexOf(A[0])-livros.indexOf(B[0])||A[1]-B[1];}).map(function(k){var p=k.split("|");return '<a href="#" data-c="'+k+'">'+esc(U.NOME[p[0]]+" "+p[1])+' · '+CAPS[k]+'</a>';}).join("")+(SEMREF?'<p class="meta">'+SEMREF+' anotação(ões) ainda sem referência (aguardando ref) não aparecem aqui.</p>':'');
-  $("indice").addEventListener("click",function(e){var a=e.target.closest("[data-c]"); if(!a) return; e.preventDefault(); var p=a.dataset.c.split("|"); cur={livro:p[0],cap:+p[1]}; sel={}; desenha(); window.scrollTo(0,0);});
   var q=new URLSearchParams(location.search).get("ref"); if(q) ir(q); else desenha();
 })();
 </script>
