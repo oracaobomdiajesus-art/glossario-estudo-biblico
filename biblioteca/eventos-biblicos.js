@@ -40,7 +40,8 @@ const eventosVelhoTestamento = [
       id: "gn5",
       referencia: "Gênesis 5",
       titulo: "Enoque ensina os Primeiros Princípios do Evangelho / Sião É Levada para o Céu",
-      personagens: ["Enoque", "Deus", "Matusalém"]
+      personagens: ["Enoque", "Deus", "Matusalém"],
+      foraDaLinha: "O título vem de texto fora da Bíblia (Enoque/Sião); Gênesis 5 apenas lista a genealogia"
     },
     {
       id: "gn6",
@@ -391,9 +392,10 @@ const eventosVelhoTestamento = [
     },
     {
       id: "ex25",
-      referencia: "Êxodo 25–27, 30",
+      referencia: "Êxodo 25–27",
       titulo: "O Tabernáculo",
-      personagens: ["Moisés", "Deus"]
+      personagens: ["Moisés", "Deus"],
+      referenciasExtras: ["Êxodo 30"]
     },
     {
       id: "ex28",
@@ -1729,7 +1731,8 @@ const eventosVelhoTestamento = [
       id: "is29",
       referencia: "Isaías 29",
       titulo: "Uma Obra Maravilhosa e um Assombro",
-      personagens: ["Isaías", "Deus", "Livro de Mórmon"]
+      personagens: ["Isaías", "Deus", "Livro de Mórmon"],
+      foraDaLinha: "Personagem \"Livro de Mórmon\" é de outra tradição; não está em Isaías 29"
     },
     {
       id: "is30",
@@ -2629,9 +2632,10 @@ const eventosVelhoTestamento = [
     },
     {
       id: "mt24",
-      referencia: "Joseph Smith—Mateus; Mateus 24",
+      referencia: "Mateus 24",
       titulo: "Os Sinais da Segunda Vinda",
-      personagens: ["Jesus Cristo", "Discípulos"]
+      personagens: ["Jesus Cristo", "Discípulos"],
+      foraDaLinha: "A referência original citava Joseph Smith—Mateus (texto fora da Bíblia); mantido só Mateus 24"
     },
     {
       id: "mt25",
@@ -2963,7 +2967,8 @@ const eventosVelhoTestamento = [
       id: "at15",
       referencia: "Atos 15",
       titulo: "O Concílio de Jerusalém",
-      personagens: ["Paulo", "Barnabé", "Pedro", "Tiago", "Apóstolos", "Élderes"]
+      personagens: ["Paulo", "Barnabé", "Pedro", "Tiago", "Apóstolos", "Élderes"],
+      foraDaLinha: "Personagem \"Élderes\" é termo de guia de estudo de outra tradição; na Almeida: presbíteros"
     },
     {
       id: "at16",
@@ -3259,9 +3264,10 @@ const eventosVelhoTestamento = [
     },
     {
       id: "hb12",
-      referencia: "Hebreus 12–Tiago 1",
+      referencia: "Hebreus 12–13",
       titulo: "Correr a Carreira com Paciência",
-      personagens: ["Paulo", "Hebreus", "Tiago", "Jesus Cristo", "Deus"]
+      personagens: ["Paulo", "Hebreus", "Tiago", "Jesus Cristo", "Deus"],
+      referenciasExtras: ["Tiago 1"]
     },
   
     // ==========================================
@@ -3278,7 +3284,8 @@ const eventosVelhoTestamento = [
       id: "tg4",
       referencia: "Tiago 4–5",
       titulo: "Aproximar-se de Deus e Curar os Enfermos",
-      personagens: ["Tiago", "Santos", "Élderes", "Deus"]
+      personagens: ["Tiago", "Santos", "Élderes", "Deus"],
+      foraDaLinha: "Personagem \"Élderes\" é termo de guia de estudo de outra tradição; na Almeida: presbíteros"
     },
   
     // ==========================================
@@ -3326,9 +3333,10 @@ const eventosVelhoTestamento = [
   
     {
       id: "2jo1",
-      referencia: "2 João – 3 João",
+      referencia: "2 João 1",
       titulo: "Falsos Mestres e Fidelidade",
-      personagens: ["João", "Senhora Eleita", "Gaio", "Diótrefes", "Jesus Cristo"]
+      personagens: ["João", "Senhora Eleita", "Gaio", "Diótrefes", "Jesus Cristo"],
+      referenciasExtras: ["3 João 1"]
     },
   
     // ==========================================
@@ -3374,7 +3382,8 @@ const eventosVelhoTestamento = [
       id: "ap12",
       referencia: "Apocalipse 12–13",
       titulo: "A Guerra no Céu",
-      personagens: ["João", "Mulher", "Dragão/Satanás", "Miguel/Adão", "Deus"]
+      personagens: ["João", "Mulher", "Dragão/Satanás", "Miguel/Adão", "Deus"],
+      foraDaLinha: "Personagem \"Miguel/Adão\" segue interpretação de outra tradição; o texto fala do arcanjo Miguel"
     },
     {
       id: "ap14",
