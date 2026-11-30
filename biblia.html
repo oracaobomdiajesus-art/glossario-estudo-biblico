@@ -16,6 +16,9 @@
 .v .n{font-size:11px;color:var(--roxo);font-weight:700;margin-left:2px}
 .idx a{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border:1px solid var(--linha);border-radius:14px;background:#fff;text-decoration:none;color:var(--roxo);font-size:13px}
 .ant{margin:0 0 10px}
+.stit{display:block;font-weight:700;color:var(--roxo);margin:10px 0 2px;font-size:14px}
+.evs{margin:0 0 8px;font-size:13px;color:var(--cinza)}
+.evs span{display:inline-block;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:2px 10px;margin:0 6px 4px 0}
 .ant .go{font-size:12.5px}
 </style>
 </head>
@@ -33,6 +36,7 @@
   </div>
   <div class="msg" id="msg"></div>
   <h2 id="tit"></h2>
+  <div class="evs" id="evs"></div>
   <div class="cap" id="texto"></div>
   <div class="barra" style="margin-top:8px"><button class="btn sec" id="limpa">Desmarcar versículos</button></div>
   <h2>Anotações dos versículos marcados</h2>
@@ -44,6 +48,8 @@
 <script src="biblioteca/ref-util.js"></script>
 <script src="biblioteca/legendas-estudo.js"></script>
 <script src="biblioteca/anotacoes.js"></script>
+<script src="biblioteca/contexto-biblia.js"></script>
+<script src="biblioteca/tags-versiculos.js"></script>
 <script>
 (function(){
   var U=window.RefUtil, BIB=U.BIB, esc=U.esc, $=function(i){return document.getElementById(i);};
@@ -55,6 +61,9 @@
     refs.forEach(function(x){ var ck=x.livro+"|"+x.cap; CAPS[ck]=(CAPS[ck]||0)+1;
       x.vs.forEach(function(v){ var k=ck+"|"+v; (IDX[k]=IDX[k]||[]); if(IDX[k].indexOf(r)<0) IDX[k].push(r); }); });
   });
+  var CTX=window.contextoBiblia||{titulos:[],eventos:[]};
+  var TIT={}; CTX.titulos.forEach(function(t){var k=t[0]+"|"+t[1]+"|"+t[2]; (TIT[k]=TIT[k]||[]).push(t[4]);});
+  var VTAG={}; Object.keys(window.bancoTagsVersiculos||{}).forEach(function(k){var x=U.lerRef(k); if(!x) return; var tg=window.bancoTagsVersiculos[k].tags; x.vs.forEach(function(v){var kk=x.livro+"|"+x.cap+"|"+v; (VTAG[kk]=VTAG[kk]||[]).push({ref:k,tags:tg});});});
   var livros=Object.keys(U.NOME).filter(function(k){return BIB[k];});
   $("livro").innerHTML=livros.map(function(k){return '<option value="'+k+'">'+esc(U.NOME[k])+'</option>';}).join("");
   var cur={livro:"mt",cap:5}, sel={};
@@ -63,8 +72,10 @@
     $("livro").value=cur.livro; preencheCap();
     var ver=BIB[cur.livro][cur.cap-1]; $("tit").textContent=U.NOME[cur.livro]+" "+cur.cap;
     var ck=cur.livro+"|"+cur.cap;
-    $("texto").innerHTML=ver.map(function(t,i){var v=i+1,k=ck+"|"+v,n=(IDX[k]||[]).length;
-      return '<span class="v'+(n?' tem':'')+(sel[k]?' on':'')+'" data-k="'+k+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(t)+(n?'<span class="n">📌'+n+'</span>':'')+'</span> ';}).join("");
+    var ev=CTX.eventos.filter(function(e){return e[0]===cur.livro&&e[1]<=cur.cap&&cur.cap<=e[3];});
+    $("evs").innerHTML=ev.length?'📅 Eventos neste capítulo: '+ev.map(function(e){return '<span>'+esc(e[5])+(e[6].length?' · '+esc(e[6].join(", ")):'')+'</span>';}).join(""):'';
+    $("texto").innerHTML=ver.map(function(t,i){var v=i+1,k=ck+"|"+v,n=(IDX[k]||[]).length,ts=TIT[ck+"|"+v];
+      return (ts?ts.map(function(x){return '<span class="stit">📑 '+esc(x)+'</span>';}).join(""):'')+'<span class="v'+(n?' tem':'')+(sel[k]?' on':'')+'" data-k="'+k+'" data-v="'+v+'"><sup>'+v+'</sup>'+esc(t)+(n?'<span class="n">📌'+n+'</span>':'')+'</span> ';}).join("");
     lista();
   }
   function rastro(r){return [["#CURSO",r.curso],["#LIVRO",r.livro],["#ANO",r.ano],["#TRIMESTRE",r.trimestre],["#LICAO",r.licao],["#PAGINA",r.pagina]].filter(function(x){return x[1]!==undefined&&x[1]!=="";}).map(function(x){return '<span class="tg rast">'+esc(x[0]+" "+x[1])+'</span>';}).join("");}
@@ -80,7 +91,9 @@
     ks.sort(function(a,b){var A=a.split("|"),B=b.split("|");return livros.indexOf(A[0])-livros.indexOf(B[0])||A[1]-B[1]||A[2]-B[2];});
     ks.forEach(function(k){var p=k.split("|"); (IDX[k]||[]).forEach(function(r){ var i=vistos.indexOf(r); if(i<0){vistos.push(r);itens.push({r:r,vs:[k]});} else itens[i].vs.push(k); }); });
     if(!ks.length){ $("anots").innerHTML='<p class="vazio">Toque num versículo para ver as anotações dele.</p>'; return; }
-    var cab='<div class="meta">Versículos marcados: '+ks.map(function(k){var p=k.split("|");return esc(U.NOME[p[0]]+" "+p[1]+"."+p[2]);}).join(", ")+'</div>';
+    var tgs=[]; ks.forEach(function(k){(VTAG[k]||[]).forEach(function(o){ if(tgs.indexOf(o.ref)<0) tgs.push(o.ref); });});
+    var tgh=tgs.length?'<div class="passagem ant"><div class="meta"><b>🏷️ Tags do versículo (banco do site):</b></div>'+tgs.map(function(r){var o=window.bancoTagsVersiculos[r];return '<div class="meta"><b>'+esc(r.replace(/^(\S+)/,function(a){return a;}))+':</b> '+esc(o.tags)+'</div>';}).join("")+'</div>':'';
+    var cab=tgh+'<div class="meta">Versículos marcados: '+ks.map(function(k){var p=k.split("|");return esc(U.NOME[p[0]]+" "+p[1]+"."+p[2]);}).join(", ")+'</div>';
     if(!itens.length){ $("anots").innerHTML=cab+'<p class="vazio">Nenhuma anotação cita esses versículos ainda.</p>'; return; }
     $("anots").innerHTML=cab+itens.map(function(it){var r=it.r;
       var cit=(r.ref||[]).map(U.lerRef).filter(Boolean).map(U.rotulo).join(" · ");
