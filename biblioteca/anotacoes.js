@@ -33,7 +33,7 @@ window.anotacoes=[
   l("l10-3",{temPerg:true,pergunta:"",palavra:["Ortopraxia","Ortodoxia","Helênica","Ortodoxo","Areópago"]});
   l("l10-4",{temPerg:true,pergunta:"",pg:"Como aprender a discernir"});
   l("l10-5",{temPerg:true,pergunta:"",palavra:["Cosmopolita","Fariseu","Saduceu","Apologista","Helenistas"]});
-  l("l10-6",{etiquetas:["#TABELA","#COMPARAÇÃO","#FARISEU","#SADUCEU","#EPICUROS","#ESTÓICOS"],pares:[["#FARISEU","#SADUCEU"],["#EPICUROS","#ESTÓICOS"]]});
+  l("l10-6",{etiquetas:["#TABELA","#COMPARAÇÃO"],tabelas:[{tipo:"comparação",colunas:["Fariseu","Saduceu"]},{tipo:"comparação",colunas:["Epicuros","Estóicos"]}]});
   l("l10-7",{temPerg:true,pergunta:"",palavra:["Escribas"]});
   window.licoesInfo=window.licoesInfo||{};
   window.licoesInfo["Escola Dominical|Jovens 4T2026|10"]={titulo:"O pensar cristão: o que ocupa sua mente",data:"06/12/2026"};

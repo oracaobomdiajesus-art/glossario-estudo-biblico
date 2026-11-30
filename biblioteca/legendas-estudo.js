@@ -158,13 +158,13 @@ window.legendasEstudo = [
   {
     id: "tabela", forma: "etiqueta",
     marca: "#TABELA", nome: "Tabela", tipo: "Etiqueta", emoji: "▦", status: "em teste",
-    desc: "Indica que o assunto da anotação vira (ou veio de) uma tabela na lição, em geral junto com #COMPARAÇÃO.",
+    desc: "É uma FUNÇÃO: quando aparece, monta uma tabela. O que vem depois na linha são os elementos da tabela (as colunas).",
     sintaxe: "#TABELA", exemplo: "#TABELA #COMPARAÇÃO"
   },
   {
     id: "comparacao", forma: "etiqueta",
     marca: "#COMPARAÇÃO", apelidos: ["#COMPARACAO"], nome: "Comparação", tipo: "Etiqueta", emoji: "⚖️", status: "em teste",
-    desc: "Marca uma comparação entre dois lados (por exemplo Fariseu × Saduceu). Os dois lados entram também como etiquetas.",
+    desc: "É uma FUNÇÃO: junto com #TABELA, monta uma tabela de comparação. Os elementos vêm separados pela letra X e viram as colunas (Fariseu × Saduceu). A tabela é criada vazia, para preencher.",
     sintaxe: "#COMPARAÇÃO #A X #B", exemplo: "#COMPARAÇÃO #FARISEU X #SADUCEU"
   }
 ];
