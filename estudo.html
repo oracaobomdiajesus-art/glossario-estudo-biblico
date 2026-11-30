@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estudo da lição · Glossário Bíblico</title>
 <link rel="stylesheet" href="biblioteca/tabela-anotacoes.css">
-<style>.tg.rast{background:#e8eef7;color:#2f4d7a}.chips-lic{margin:0 0 12px}table.cmp{border-collapse:collapse;width:100%;margin:0 0 10px;background:#fff}table.cmp th,table.cmp td{border:1px solid var(--linha);padding:8px 10px;text-align:left;width:50%;min-height:28px}table.cmp th{background:#f1ecfa;color:var(--roxo)}table.cmp td{height:30px;vertical-align:top}table.cmp .eixo{width:18%;background:#faf8fd}
+<style>.tg.rast{background:#e8eef7;color:#2f4d7a}.chips-lic{margin:0 0 12px}.defs{background:#faf8fd;border-left:4px solid var(--roxo);border-radius:0 10px 10px 0;padding:8px 12px;margin:0 0 8px;font-size:14px}.defs p{margin:4px 0}
+table.cmp{border-collapse:collapse;width:100%;margin:0 0 10px;background:#fff}table.cmp th,table.cmp td{border:1px solid var(--linha);padding:8px 10px;text-align:left;width:50%;min-height:28px}table.cmp th{background:#f1ecfa;color:var(--roxo)}table.cmp td{height:30px;vertical-align:top}table.cmp .eixo{width:18%;background:#faf8fd}
 </style>
 </head>
 <body>
@@ -58,6 +59,7 @@
           var meta=[]; if(r.pastor&&r.pastor.length)meta.push("<b>Pastor:</b> "+u.esc(r.pastor.join(", "))); if(r.data&&r.data.length)meta.push("<b>Data:</b> "+u.esc(r.data.join(", ")));
           var h='';
           if(meta.length) h+='<div class="meta">'+meta.join(" · ")+'</div>';
+          if(r.defs&&r.defs.length) h+='<div class="defs"><b>📚 Pesquisa (#DF):</b>'+r.defs.map(function(d){return '<p><b>'+u.esc(d[0])+':</b> '+u.esc(d[1])+'</p>';}).join("")+(r.fontes?'<div class="meta">Pesquisa na web (confira com a revista). Fontes: '+r.fontes.map(function(f){return '<a href="'+f[1]+'" target="_blank" rel="noopener">'+u.esc(f[0])+'</a>';}).join(" · ")+'</div>':'')+'</div>';
           if(r.palavra&&r.palavra.length) h+='<div class="meta"><b>Palavras:</b> '+r.palavra.map(function(p){return '<span class="tg">'+u.esc(p)+'</span>';}).join("")+'</div>';
           if(r.pg) h+='<div class="meta"><b>#PG:</b> '+u.esc(r.pg)+'</div>';
           if(r.tabelas&&r.tabelas.length) h+=r.tabelas.map(function(t){var ex=t.eixo; return '<div class="meta"><b>Tabela de '+u.esc(t.tipo)+':</b> '+u.esc(t.colunas.join(" × "))+'</div><table class="cmp"><thead><tr>'+(ex?'<th class="eixo">Tema</th>':'')+t.colunas.map(function(c){return '<th>'+u.esc(c)+'</th>';}).join("")+'</tr></thead><tbody>'+(t.linhas&&t.linhas.length?t.linhas:[[],[],[]]).map(function(l){return '<tr>'+(ex?'<td class="eixo"><b>'+u.esc(l[0]||"")+'</b></td>':'')+t.colunas.map(function(c,i){var v=l[i+(ex?1:0)];return '<td>'+(v?u.esc(v):'')+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>'+(t.fontes?'<div class="meta">Pesquisa na web (confira com a revista). Fontes: '+t.fontes.map(function(f){return '<a href="'+f[1]+'" target="_blank" rel="noopener">'+u.esc(f[0])+'</a>';}).join(" · ")+'</div>':'');}).join("");
@@ -65,7 +67,7 @@
           if(r.chave) h+='<div class="meta"><b>Chave:</b> '+u.esc(r.chave)+'</div>';
           if(r.alerta) h+='<div class="meta"><b>Alerta:</b> '+u.esc(r.alerta)+'</div>';
           if(r.respcent) h+='<div class="meta"><b>Resposta central:</b> '+u.esc(r.respcent)+'</div>';
-          if(r.df) h+='<div class="meta"><b>Definição:</b> '+u.esc(r.df)+'</div>';
+          if(r.df&&!r.defs) h+='<div class="meta"><b>Definição:</b> '+u.esc(r.df)+'</div>';
           if(r.nota) h+='<div class="meta"><b>Nota:</b> '+u.esc(r.nota)+'</div>';
           if(r.task) h+='<div class="meta"><b>Tarefa:</b> '+u.esc(r.task)+'</div>';
           if(r._refs.length) h+=r._refs.map(function(x){return '<div class="passagem"><h3>✝️ '+u.esc(u.rotulo(x))+'</h3><div class="vers">'+x.vs.map(function(v){return '<sup>'+v+'</sup>'+u.esc(u.BIB[x.livro][x.cap-1][v-1])+" ";}).join("")+'</div></div>';}).join("");
