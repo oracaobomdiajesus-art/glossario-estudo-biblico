@@ -26,7 +26,7 @@ window.legendasEstudo = [
     tipo: "Item do diálogo",
     emoji: "❓",
     status: "em uso",
-    desc: "Uma pergunta do diálogo. Escreve-se #? seguido de hífen e o texto da pergunta. Os blocos que vêm depois dela (como #BIBLIA) respondem a essa pergunta, até aparecer a próxima #?.",
+    desc: "Uma pergunta do diálogo. Escreve-se #? seguido de hífen e o texto da pergunta. Se não houver texto, #? marca uma DÚVIDA: tudo o que vem depois dela na linha (palavras, #RF, #PG) é o que você quer pesquisar ou entender. Os blocos que vêm depois dela (como #BIBLIA) respondem a essa pergunta, até aparecer a próxima #?.",
     sintaxe: "#? - TEXTO DA PERGUNTA",
     exemplo: "#? - O QUE FAZER DURANTE O SOFRIMENTO?"
   },
@@ -146,7 +146,7 @@ window.legendasEstudo = [
   {
     id: "palavra", forma: "coluna", campo: "palavra", filtro: "lista",
     marca: "#PL", nome: "Palavra", tipo: "Coluna", emoji: "🔤", status: "em teste",
-    desc: "Uma palavra ou termo de vocabulário que apareceu no estudo (por exemplo Ortodoxia, Cosmopolita, Escribas). Pode haver várias na mesma linha. O filtro é por lista de palavras.",
+    desc: "Palavra cujo significado você quer pesquisar (por exemplo Ortodoxia, Cosmopolita, Escribas). Quando a linha começa com #?, todas as palavras depois dela são dúvida, com ou sem #PL. O significado depois entra em #DF. O filtro é por lista de palavras.",
     sintaxe: "#PL: palavra", exemplo: "#PL: Ortodoxia  #PL: Ortopraxia"
   },
   {

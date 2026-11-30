@@ -51,7 +51,7 @@
       if(Object.keys(cs).length===1&&Object.keys(ls).length===1&&Object.keys(ks).length===1&&window.licoesInfo) inf=window.licoesInfo[Object.keys(cs)[0]+"|"+Object.keys(ls)[0]+"|"+Object.keys(ks)[0]];
       if(ban) ban.innerHTML=inf?'<b>Lição '+u.esc(Object.keys(ks)[0])+'</b> · '+u.esc(inf.data)+' — '+u.esc(inf.titulo):'';
       var grupos=[],idx={};
-      linhas.forEach(function(r){var k=r.pergunta||(r.temPerg?"❓ (pergunta a preencher)":"Anotações sem pergunta"); if(!(k in idx)){idx[k]=grupos.length;grupos.push({t:k,l:[]});} grupos[idx[k]].l.push(r);});
+      linhas.forEach(function(r){var k=r.pergunta||(r.temPerg?"❓ Dúvidas (#?) — para pesquisar":"Anotações sem pergunta"); if(!(k in idx)){idx[k]=grupos.length;grupos.push({t:k,l:[]});} grupos[idx[k]].l.push(r);});
       document.getElementById("leitura").innerHTML=grupos.length?grupos.map(function(g){
         return '<details class="pergunta" open><summary>'+u.esc(g.t)+'</summary><div class="corpo2">'+g.l.map(function(r){
           var meta=[]; if(r.pastor&&r.pastor.length)meta.push("<b>Pastor:</b> "+u.esc(r.pastor.join(", "))); if(r.data&&r.data.length)meta.push("<b>Data:</b> "+u.esc(r.data.join(", ")));
