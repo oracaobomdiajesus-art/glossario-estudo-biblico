@@ -20,7 +20,7 @@
   document.head.appendChild(css);
   function texto(ref){
     var x=U.lerRef(ref); if(!x) return null;
-    return U.rotulo(x)+"\n"+x.vs.map(function(v){return v+" "+BIB[x.livro][x.cap-1][v-1];}).join("\n");
+    return U.rotulo(x)+" (Almeida, domínio público)\n"+x.vs.map(function(v){return v+" "+BIB[x.livro][x.cap-1][v-1];}).join("\n");
   }
   function copiarTexto(t,btn){
     var ok=function(){ if(btn){var o=btn.dataset.o||btn.textContent; btn.dataset.o=o; btn.textContent="✓ Copiado"; setTimeout(function(){btn.textContent=o;},1500);} };

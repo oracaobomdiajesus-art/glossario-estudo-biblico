@@ -107,7 +107,7 @@
     var ks=Object.keys(sel).filter(function(k){return sel[k];}); if(!ks.length){$("msg").textContent="Toque nos versículos que quer copiar."; return;} $("msg").textContent="";
     var g={}; ks.forEach(function(k){var p=k.split("|"),gk=p[0]+"|"+p[1]; (g[gk]=g[gk]||[]).push(+p[2]);});
     var t=Object.keys(g).sort(function(a,b){var A=a.split("|"),B=b.split("|");return livros.indexOf(A[0])-livros.indexOf(B[0])||A[1]-B[1];}).map(function(gk){var p=gk.split("|"),vs=g[gk].sort(function(a,b){return a-b;});
-      return U.rotulo({livro:p[0],cap:+p[1],vs:vs})+"\n"+vs.map(function(v){return v+" "+BIB[p[0]][p[1]-1][v-1];}).join("\n");}).join("\n\n");
+      return U.rotulo({livro:p[0],cap:+p[1],vs:vs})+" (Almeida, domínio público)\n"+vs.map(function(v){return v+" "+BIB[p[0]][p[1]-1][v-1];}).join("\n");}).join("\n\n");
     var b=this, ok=function(){var o=b.dataset.o||b.textContent;b.dataset.o=o;b.textContent="✓ Copiado";setTimeout(function(){b.textContent=o;},1500);};
     if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok); else {var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(e){} document.body.removeChild(a);ok();}
   };
