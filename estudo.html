@@ -18,6 +18,7 @@
   <div class="barra" id="barra"></div>
   <div class="abas"><button id="aLeitura" class="on">Leitura</button><button id="aTabela">Tabela</button></div>
 
+  <div id="licaoInfo" class="meta" style="margin:8px 0;font-size:1.05em"></div>
   <section id="vLeitura"><div id="leitura"></div></section>
 
   <section id="vTabela" hidden>
@@ -39,19 +40,26 @@
   // Filtros iniciais pela URL: ?curso=Teologia&licao=7,8&ano=2026&trimestre=4T  (vários valores separados por vírgula)
   var q=new URLSearchParams(location.search), pre={}, tem=false;
   ["curso","livro","ano","trimestre","licao","pagina"].forEach(function(c){ if(q.get(c)){ pre[c]=q.get(c).split(",").map(function(x){return x.trim();}); tem=true; } });
-  if(!tem) pre={curso:["Escola Dominical"],livro:["Jovens 4T2026"],licao:["9"]};
+  if(!tem) pre={curso:["Escola Dominical"],livro:["Jovens 4T2026"],licao:["10"]};
   document.getElementById("aLeitura").onclick=function(){vis("L");}; document.getElementById("aTabela").onclick=function(){vis("T");};
   function vis(w){document.getElementById("vLeitura").hidden=w!=="L";document.getElementById("vTabela").hidden=w!=="T";document.getElementById("aLeitura").className=w==="L"?"on":"";document.getElementById("aTabela").className=w==="T"?"on":"";}
   window.tabelaConfig={
     preFiltro:pre,
     aoDesenhar:function(linhas,u){
+      var cs={},ls={},ks={};linhas.forEach(function(r){cs[r.curso]=1;ls[r.livro]=1;ks[r.licao]=1;});
+      var ban=document.getElementById("licaoInfo"), inf=null;
+      if(Object.keys(cs).length===1&&Object.keys(ls).length===1&&Object.keys(ks).length===1&&window.licoesInfo) inf=window.licoesInfo[Object.keys(cs)[0]+"|"+Object.keys(ls)[0]+"|"+Object.keys(ks)[0]];
+      if(ban) ban.innerHTML=inf?'<b>Lição '+u.esc(Object.keys(ks)[0])+'</b> · '+u.esc(inf.data)+' — '+u.esc(inf.titulo):'';
       var grupos=[],idx={};
-      linhas.forEach(function(r){var k=r.pergunta||"(sem pergunta)"; if(!(k in idx)){idx[k]=grupos.length;grupos.push({t:k,l:[]});} grupos[idx[k]].l.push(r);});
+      linhas.forEach(function(r){var k=r.pergunta||(r.temPerg?"❓ (pergunta a preencher)":"Anotações sem pergunta"); if(!(k in idx)){idx[k]=grupos.length;grupos.push({t:k,l:[]});} grupos[idx[k]].l.push(r);});
       document.getElementById("leitura").innerHTML=grupos.length?grupos.map(function(g){
         return '<details class="pergunta" open><summary>'+u.esc(g.t)+'</summary><div class="corpo2">'+g.l.map(function(r){
           var meta=[]; if(r.pastor&&r.pastor.length)meta.push("<b>Pastor:</b> "+u.esc(r.pastor.join(", "))); if(r.data&&r.data.length)meta.push("<b>Data:</b> "+u.esc(r.data.join(", ")));
           var h='';
           if(meta.length) h+='<div class="meta">'+meta.join(" · ")+'</div>';
+          if(r.palavra&&r.palavra.length) h+='<div class="meta"><b>Palavras:</b> '+r.palavra.map(function(p){return '<span class="tg">'+u.esc(p)+'</span>';}).join("")+'</div>';
+          if(r.pg) h+='<div class="meta"><b>#PG:</b> '+u.esc(r.pg)+'</div>';
+          if(r.pares&&r.pares.length) h+='<div class="meta"><b>Comparação:</b> '+r.pares.map(function(p){return u.esc(p.join(" × "));}).join(" · ")+'</div>';
           if(r.chave) h+='<div class="meta"><b>Chave:</b> '+u.esc(r.chave)+'</div>';
           if(r.alerta) h+='<div class="meta"><b>Alerta:</b> '+u.esc(r.alerta)+'</div>';
           if(r.respcent) h+='<div class="meta"><b>Resposta central:</b> '+u.esc(r.respcent)+'</div>';

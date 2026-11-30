@@ -79,9 +79,9 @@ window.legendasEstudo = [
   },
   {
     id: "ref", forma: "coluna", campo: "ref", filtro: "ref",
-    marca: "#REF", nome: "Referência bíblica", tipo: "Coluna", emoji: "📖", status: "em teste",
+    marca: "#RF", apelidos: ["#REF"], nome: "Referência bíblica", tipo: "Coluna", emoji: "📖", status: "em teste",
     desc: "Referência bíblica da linha. Aceita sl91:1-3 ou Sl 91.1-3 e aparece como Salmos 91.1-3. O filtro é por livro, e ao tocar na referência o trecho abre.",
-    sintaxe: "#REF sl91:1-3", exemplo: "#REF sl91:1-3, fp4:6-7"
+    sintaxe: "#RF sl91:1-3", exemplo: "#RF sl91:1-3, fp4:6-7"
   },
   {
     id: "curso", forma: "coluna", campo: "curso", filtro: "lista", grupo: "rastreio",
@@ -92,7 +92,7 @@ window.legendasEstudo = [
   {
     id: "livro", forma: "coluna", campo: "livro", filtro: "lista", grupo: "rastreio",
     marca: "#LIVRO", nome: "Livro / revista", tipo: "Coluna (rastreio)", emoji: "📘", status: "em teste",
-    desc: "O livro ou a revista do curso (por exemplo a revista Jovens do 4º trimestre de 2026, ou o Livro 8 da Teologia). Não confundir com o livro da Bíblia, que fica dentro do #REF.",
+    desc: "O livro ou a revista do curso (por exemplo a revista Jovens do 4º trimestre de 2026, ou o Livro 8 da Teologia). Não confundir com o livro da Bíblia, que fica dentro do #RF.",
     sintaxe: "#LIVRO Jovens 4T2026", exemplo: "#LIVRO Jovens 4T2026"
   },
   {
@@ -142,5 +142,29 @@ window.legendasEstudo = [
     marca: "#RESPCENT", nome: "Resposta central", tipo: "Coluna", emoji: "🎯", status: "em teste",
     desc: "A resposta central da lição: é a resposta para o título da lição, escrita por extenso. Em geral há uma por lição.",
     sintaxe: "#RESPCENT resposta ao título da lição", exemplo: "#RESPCENT Resposta central de exemplo"
+  },
+  {
+    id: "palavra", forma: "coluna", campo: "palavra", filtro: "lista",
+    marca: "#PL", nome: "Palavra", tipo: "Coluna", emoji: "🔤", status: "em teste",
+    desc: "Uma palavra ou termo de vocabulário que apareceu no estudo (por exemplo Ortodoxia, Cosmopolita, Escribas). Pode haver várias na mesma linha. O filtro é por lista de palavras.",
+    sintaxe: "#PL: palavra", exemplo: "#PL: Ortodoxia  #PL: Ortopraxia"
+  },
+  {
+    id: "pg", forma: "coluna", campo: "pg", filtro: "texto",
+    marca: "#PG", nome: "#PG (significado a confirmar)", tipo: "Coluna", emoji: "❔", status: "a confirmar",
+    desc: "Aparece nas notas da Lição 10 seguido de um título de tópico (Como aprender a discernir). O significado da sigla ainda não foi definido; por enquanto guarda o texto por extenso e filtra por busca.",
+    sintaxe: "#PG: texto por extenso", exemplo: "#PG: Como aprender a discernir"
+  },
+  {
+    id: "tabela", forma: "etiqueta",
+    marca: "#TABELA", nome: "Tabela", tipo: "Etiqueta", emoji: "▦", status: "em teste",
+    desc: "Indica que o assunto da anotação vira (ou veio de) uma tabela na lição, em geral junto com #COMPARAÇÃO.",
+    sintaxe: "#TABELA", exemplo: "#TABELA #COMPARAÇÃO"
+  },
+  {
+    id: "comparacao", forma: "etiqueta",
+    marca: "#COMPARAÇÃO", apelidos: ["#COMPARACAO"], nome: "Comparação", tipo: "Etiqueta", emoji: "⚖️", status: "em teste",
+    desc: "Marca uma comparação entre dois lados (por exemplo Fariseu × Saduceu). Os dois lados entram também como etiquetas.",
+    sintaxe: "#COMPARAÇÃO #A X #B", exemplo: "#COMPARAÇÃO #FARISEU X #SADUCEU"
   }
 ];

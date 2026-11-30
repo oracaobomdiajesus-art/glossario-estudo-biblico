@@ -18,7 +18,7 @@
   function resumo(v){var o=[],i=0;while(i<v.length){var j=i;while(j+1<v.length&&v[j+1]===v[j]+1)j++;o.push(j>i?v[i]+"-"+v[j]:String(v[i]));i=j+1;}return o.join(",");}
   function rotulo(r){return NOME[r.livro]+" "+r.cap+"."+resumo(r.vs);}
   var LEG=window.legendasEstudo||[];
-  var ORDEM=["curso","livro","ano","trimestre","licao","pagina","pastor","data","chave","alerta","pergunta","respcent","df","nota","task","ref"];
+  var ORDEM=["curso","livro","ano","trimestre","licao","pagina","pastor","data","chave","alerta","pergunta","pg","palavra","respcent","df","nota","task","ref"];
   var COLS=ORDEM.map(function(c){return LEG.filter(function(l){return l.campo===c;})[0];}).filter(Boolean)
     .filter(function(l){return (CFG.ocultar||[]).indexOf(l.campo)<0;});
   var TODAS=(window.anotacoes||[]).map(function(r){var o=Object.assign({},r);o._refs=(r.ref||[]).map(lerRef).filter(Boolean);return o;});

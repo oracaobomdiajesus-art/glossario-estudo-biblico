@@ -22,3 +22,19 @@ window.anotacoes=[
   {id:"ex-5",exemplo:true,curso:"Escola Dominical",livro:"Jovens 4T2026",ano:2026,trimestre:"4T",licao:9,pagina:65,pastor:["Vinícius Iracet"],data:["01/01/2027"],chave:"Anotação de exemplo sem referência ainda",task:"Tarefa de exemplo: informar a referência",alerta:"",ref:[],etiquetas:["#SOFRIMENTO"]}
 ];
 })();
+
+// ---- Lição 10 · 6 dez 2026 · "O pensar cristão: o que ocupa sua mente" (notas de Alana) ----
+// Cada linha = uma linha da anotação. temPerg:true = tinha #? mas sem o texto da pergunta ainda.
+(function(){
+  var D={curso:"Escola Dominical",livro:"Jovens 4T2026",ano:2026,trimestre:"4T",licao:10,pagina:""};
+  function l(id,o){var r=Object.assign({id:id,ref:[],etiquetas:[]},D,o);window.anotacoes.push(r);}
+  l("l10-1",{ref:["Dt 6:7"],etiquetas:["#ANCESTRALIDADE","#CRISTÃ"]});
+  l("l10-2",{temPerg:true,pergunta:"",ref:["Mt 5:8"]});
+  l("l10-3",{temPerg:true,pergunta:"",palavra:["Ortopraxia","Ortodoxia","Helênica","Ortodoxo"],etiquetas:["#AREÓPAGO"]});
+  l("l10-4",{temPerg:true,pergunta:"",pg:"Como aprender a discernir"});
+  l("l10-5",{temPerg:true,pergunta:"",palavra:["Cosmopolita"],etiquetas:["#FARISEU","#SADUCEU","#APOLOGISTA","#HELENISTAS"]});
+  l("l10-6",{etiquetas:["#TABELA","#COMPARAÇÃO","#FARISEU","#SADUCEU","#EPICUROS","#ESTÓICOS"],pares:[["#FARISEU","#SADUCEU"],["#EPICUROS","#ESTÓICOS"]]});
+  l("l10-7",{temPerg:true,pergunta:"",palavra:["Escribas"]});
+  window.licoesInfo=window.licoesInfo||{};
+  window.licoesInfo["Escola Dominical|Jovens 4T2026|10"]={titulo:"O pensar cristão: o que ocupa sua mente",data:"06/12/2026"};
+})();
