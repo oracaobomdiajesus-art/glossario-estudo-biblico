@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linha do tempo · Glossário Bíblico</title>
+<link rel="stylesheet" href="biblioteca/tabela-anotacoes.css">
+<link rel="stylesheet" href="biblioteca/cabecalho-biblia.css">
+<style>
+.eixo{border-left:3px solid var(--linha);margin:0 0 0 6px;padding:0}
+.no{position:relative;background:#fff;border:1px solid var(--linha);border-radius:10px;margin:0 0 8px 14px;padding:8px 11px;font-size:14px}
+.no:before{content:"";position:absolute;left:-22px;top:13px;width:9px;height:9px;border-radius:50%;background:#bbaacb}
+.no.aqui{border:2px solid #e0a800;background:#fff8e1}
+.no.aqui:before{background:#e0a800}
+.no h3{margin:0;font-size:14.5px;color:var(--roxo)}
+.no small{color:var(--cinza)}
+.no a{color:var(--roxo)}
+.grupo{margin:14px 0 8px;font-size:15px;color:var(--roxo)}
+#filtro{font-size:16px;padding:8px;border:1px solid var(--linha);border-radius:8px;width:100%;margin:0 0 10px}
+nav.cats a.on{background:var(--roxo);color:#fff}
+</style>
+</head>
+<body>
+<header><h1 id="h1">Linha do tempo</h1><p id="sub"></p></header>
+<main>
+  <nav class="topo" id="volta"></nav>
+  <nav class="topo cats" id="cats"></nav>
+  <input id="filtro" type="text" placeholder="🔎 Filtrar esta linha do tempo">
+  <button class="btn sec" id="aqui" style="margin-bottom:10px">📍 Ir para onde estou</button>
+  <div id="linha"></div>
+</main>
+<script src="biblioteca/biblia-almeida.js"></script>
+<script src="biblioteca/ref-util.js"></script>
+<script src="biblioteca/contexto-biblia.js"></script>
+<script src="biblioteca/periodos-biblicos.js"></script>
+<script src="biblioteca/periodos-seculares.js"></script>
+<script src="biblioteca/periodos-humanidade.js"></script>
+<script src="biblioteca/classificacao-livros-biblicos.js"></script>
+<script src="biblioteca/cronologia-biblica.js"></script>
+<script src="biblioteca/locais-biblicos.js"></script>
+<script src="biblioteca/filmes-biblicos.js"></script>
+<script src="biblioteca/imagens-biblicas.js"></script>
+<script src="biblioteca/cabecalho-biblia.js"></script>
+<script>
+(function(){
+  var U=window.RefUtil, C=window.CabBiblia, esc=U.esc, $=function(i){return document.getElementById(i);};
+  var q=new URLSearchParams(location.search), cat=q.get("cat")||"eventos", de=q.get("de")==="biblia-pessoal"?"biblia-pessoal":"biblia";
+  var p=C.daUrl()||{livro:"mt",cap:5}, v=+q.get("v")||null, quem=q.get("p")||"";
+  var CATS=[["eventos","🌟 Eventos"],["titulos","📑 Títulos"],["data","📅 Data"],["era","📜 Era"],["lideres","👑 Líderes"],["classificacao","📚 Classificação"],["secular","⏳ Secular"],["humanidade","🏰 Humanidade"],["locais","🚩 Locais"],["personagens","👤 Personagens"],["filmes","🎬 Filmes"]];
+  if(!CATS.some(function(c){return c[0]===cat;})) cat="eventos";
+  var eras=C.erasDoLivro(p.livro), CR=window.cronologiaBiblica;
+  var BIBLICA="Na ordem dos livros da Bíblia (não é uma cronologia datada).";
+
+  function ref(l,c,txt){return '<a href="'+de+'.html?c='+l+'.'+c+'">'+esc(txt||U.NOME[l]+" "+c)+'</a>';}
+  function no(corpo,aqui){return '<div class="no'+(aqui?' aqui':'')+'">'+corpo+'</div>';}
+  function eixo(a){return '<div class="eixo">'+a.join("")+'</div>';}
+  function grupo(t){return '<h2 class="grupo">'+t+'</h2>';}
+  function livrosDe(siglas){return siglas.map(function(s){var k=C.SLUG[s]; return k?(k===p.livro?'<b>📍 '+ref(k,1,U.NOME[k])+'</b>':ref(k,1,U.NOME[k])):esc(s);}).join(", ");}
+  function porLivro(lista,corpo,aqui){
+    var h="",bloco=[],ant=null;
+    function fecha(){if(ant) h+=grupo(esc(U.NOME[ant])+' <small>'+esc(C.erasDoLivro(ant).map(function(e){return e.nome;}).join(" / "))+'</small>')+eixo(bloco); bloco=[];}
+    lista.forEach(function(x){if(x.livro!==ant){fecha();ant=x.livro;} bloco.push(no(corpo(x),aqui(x)));});
+    fecha(); return h;
+  }
+  function evento(x){return '<h3>'+esc(x.titulo)+'</h3>'+ref(x.livro,x.cap,C.refTxt(x))+(x.personagens&&x.personagens.length?'<br><small>👤 '+x.personagens.map(function(n){return '<a href="?cat=personagens&c='+p.livro+'.'+p.cap+'&de='+de+'&p='+encodeURIComponent(n)+'">'+esc(n)+'</a>';}).join(", ")+'</small>':'')+(x.fora?'<br><small>⚠️ fora da linha tradicional: '+esc(x.fora)+'</small>':'');}
+  function aquiRef(x){return C.cobre(x,p.livro,p.cap,v);}
+  function periodos(lista,atuais,extra){return eixo(lista.map(function(e){return no('<h3>'+esc(e.nome)+'</h3><small>'+esc(e.inicio+" - "+e.fim)+'</small>'+(e.descricao?'<br>'+esc(e.descricao):'')+(extra?extra(e):''),atuais.indexOf(e)>=0);}));}
+  function lideres(e){return e.lideres&&e.lideres.length?'<br>👑 '+e.lideres.map(function(l){var t=l.reinado||l.mandato; return esc(l.nome)+(t?' <small>('+esc(t)+')</small>':'');}).join(", "):'';}
+  function vals(o){return Object.keys(o).map(function(k){return o[k];});}
+  var ordenaAno=function(a){return a.slice().sort(function(x,y){return CR.anoParaNumero(x.inicio)-CR.anoParaNumero(y.inicio);});};
+  var porData=C.livros.filter(C.dataDoLivro).sort(function(a,b){return C.dataDoLivro(a).num-C.dataDoLivro(b).num||C.ORD[a]-C.ORD[b];});
+
+  var F={
+    eventos:function(){return [BIBLICA,porLivro(C.EVENTOS,evento,aquiRef)];},
+    titulos:function(){return [BIBLICA,porLivro(C.TITULOS,evento,aquiRef)];},
+    data:function(){return ["🔮 Datas estimadas: os livros de cada era são distribuídos em partes iguais dentro dela. Servem de posição aproximada, não são a data de cada livro.",eixo(porData.map(function(k){return no('<h3>'+esc(C.dataDoLivro(k).texto)+' 🔮</h3>'+ref(k,1,U.NOME[k]),k===p.livro);}))];},
+    era:function(){return ["Eras bíblicas em ordem.",periodos(vals(window.periodosBiblicos),eras,function(e){return e.livros.length?'<br>📖 '+livrosDe(e.livros):'';})];},
+    lideres:function(){return ["Líderes de cada era bíblica.",periodos(vals(window.periodosBiblicos),eras,lideres)];},
+    secular:function(){return ["Períodos seculares em ordem de início.",periodos(ordenaAno(vals(window.periodosSeculares)),C.secularesDasEras(eras),lideres)];},
+    humanidade:function(){return ["Períodos da humanidade.",periodos(vals(window.periodosHumanidade),C.idadesDasEras(eras),function(h){return '<br><small>Eras: '+esc(h.periodosBiblicos.join(", "))+'</small>';})];},
+    classificacao:function(){var g={},ordem=[]; porData.forEach(function(k){var c=C.classe(k); if(!g[c]){g[c]=[];ordem.push(c);} g[c].push(C.sigla(k));});
+      return ["Classificações na ordem em que aparecem pela data estimada 🔮.",eixo(ordem.map(function(c){return no('<h3>'+esc(c||"Sem classificação")+'</h3>📖 '+livrosDe(g[c]),c===C.classe(p.livro));}))];},
+    locais:function(){return ["Locais na ordem da primeira citação cadastrada. 🔮 = referência inferida. Nem todo local da biblioteca tem referência.",eixo(C.locais().map(function(o){return no('<h3>'+esc(o.nome)+'</h3><small>'+esc(o.tipo)+'</small><br>'+o.refs.map(function(r){return ref(r.livro,r.cap,U.rotulo(r))+(r.inferida?' 🔮':'');}).join(" · "),o.refs.some(function(r){return r.livro===p.livro&&r.cap===p.cap&&(!v||r.vs.indexOf(v)>=0);}));}))];},
+    personagens:function(){
+      if(quem){var l=C.EVENTOS.filter(function(x){return x.personagens.indexOf(quem)>=0;});
+        return ['👤 '+esc(quem)+' · '+l.length+' evento(s), na ordem da Bíblia. <a href="?cat=personagens&c='+p.livro+'.'+p.cap+'&de='+de+'">Ver todos os personagens</a>',porLivro(l,evento,aquiRef)];}
+      var n={},aqui={}; C.EVENTOS.forEach(function(x){x.personagens.forEach(function(z){n[z]=(n[z]||0)+1; if(aquiRef(x)) aqui[z]=1;});});
+      return ["Personagens na ordem em que aparecem nos eventos. Toque num nome para ver a linha dele.",eixo(Object.keys(n).map(function(z){return no('<a href="?cat=personagens&c='+p.livro+'.'+p.cap+'&de='+de+'&p='+encodeURIComponent(z)+'"><b>'+esc(z)+'</b></a> <small>'+n[z]+' evento(s)</small>',aqui[z]);}))];},
+    filmes:function(){var l=(window.FILMES_BIBLICOS||[]).map(function(f){var r=C.refsFilme(f).sort(function(a,b){return C.pos(a.livro,a.cap)-C.pos(b.livro,b.cap);}); return {f:f,r:r};}).filter(function(x){return x.r.length;}).sort(function(a,b){return C.pos(a.r[0].livro,a.r[0].cap)-C.pos(b.r[0].livro,b.r[0].cap);});
+      return ["Filmes na ordem do primeiro trecho bíblico relacionado.",eixo(l.map(function(x){var f=x.f; return no('<h3>'+esc(f.titulo)+(f.ano?' ('+f.ano+')':'')+'</h3>'+esc(f.descricao||"")+'<br><small>A partir de '+ref(x.r[0].livro,x.r[0].cap)+'</small>'+(f.links||[]).filter(function(k){return C.linkValido(k.url);}).map(function(k){return ' <a href="'+esc(k.url)+'" target="_blank">'+esc(k.plataforma)+'</a>';}).join(""),x.r.some(function(r){return r.livro===p.livro&&r.cap===p.cap;}));}))];}
+  };
+
+  var nome=CATS.filter(function(c){return c[0]===cat;})[0][1], aqui=U.NOME[p.livro]+" "+p.cap+(v?"."+v:"");
+  $("h1").textContent=nome+" · linha do tempo";
+  var r=F[cat](); $("sub").textContent="Você está em "+aqui+" (destacado em amarelo)."; $("linha").innerHTML='<p><small>'+r[0]+'</small></p>'+r[1];
+  $("volta").innerHTML='<a href="'+de+'.html?c='+p.livro+'.'+p.cap+'">← Voltar para '+esc(aqui)+'</a>';
+  $("cats").innerHTML=CATS.map(function(c){return '<a href="?cat='+c[0]+'&c='+p.livro+'.'+p.cap+(v?'&v='+v:'')+'&de='+de+'"'+(c[0]===cat?' class="on"':'')+'>'+c[1]+'</a>';}).join("");
+  function vaiAqui(){var e=document.querySelector(".no.aqui"); if(e) e.scrollIntoView({block:"center"});}
+  $("aqui").onclick=function(){$("filtro").value="";filtra();vaiAqui();};
+  if(!document.querySelector(".no.aqui")){$("aqui").style.display="none"; $("sub").textContent="Você está em "+aqui+" (sem item correspondente nesta linha).";}
+  function filtra(){var t=U.norm($("filtro").value);
+    Array.prototype.forEach.call(document.querySelectorAll(".eixo"),function(x){var algum=false; Array.prototype.forEach.call(x.children,function(n){var ok=!t||U.norm(n.textContent).indexOf(t)>=0; n.style.display=ok?"":"none"; if(ok) algum=true;}); x.style.display=algum?"":"none"; var g=x.previousElementSibling; if(g&&g.className==="grupo") g.style.display=algum?"":"none";});}
+  $("filtro").oninput=filtra;
+  setTimeout(vaiAqui,100);
+})();
+</script>
+</body>
+</html>
