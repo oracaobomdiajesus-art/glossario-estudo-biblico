@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha · Glossário Bíblico</title>
+<link rel="stylesheet" href="biblioteca/tabela-anotacoes.css">
+<link rel="stylesheet" href="biblioteca/cabecalho-biblia.css">
+<style>
+.bl{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:9px 12px;margin:0 0 8px;font-size:14px}
+.bl h2{margin:0 0 5px;font-size:14px;color:var(--roxo)}
+.bl a{color:var(--roxo)}
+.bl p{margin:4px 0}
+.bl small{color:var(--cinza)}
+.pn a{flex:1;text-align:center;text-decoration:none}
+.pn a small{display:block;font-size:11.5px}
+</style>
+</head>
+<body>
+<header><h1 id="h1">Ficha</h1><p id="sub"></p></header>
+<main>
+  <nav class="topo" id="volta"></nav>
+  <div id="ficha"></div>
+  <div class="pn" id="pn"></div>
+</main>
+<script src="biblioteca/biblia-almeida.js"></script>
+<script src="biblioteca/ref-util.js"></script>
+<script src="biblioteca/contexto-biblia.js"></script>
+<script src="biblioteca/periodos-biblicos.js"></script>
+<script src="biblioteca/periodos-seculares.js"></script>
+<script src="biblioteca/periodos-humanidade.js"></script>
+<script src="biblioteca/classificacao-livros-biblicos.js"></script>
+<script src="biblioteca/cronologia-biblica.js"></script>
+<script src="biblioteca/fichas.js"></script>
+<script src="biblioteca/fichas-notas.js"></script>
+<script src="biblioteca/cabecalho-biblia.js"></script>
+<script>
+(function(){
+  var U=window.RefUtil, C=window.CabBiblia, F=window.Fichas, esc=U.esc, $=function(i){return document.getElementById(i);};
+  var q=new URLSearchParams(location.search), t=q.get("t"), x=F.achar(t,q.get("id"));
+  var de=q.get("de")==="biblia-pessoal"?"biblia-pessoal":"biblia", p=C.daUrl();
+  var TIPOS={era:["📜","Era bíblica","era"],secular:["⏳","Período secular","secular"],humanidade:["🏰","Período da humanidade","humanidade"],lider:["👑","Líder","lideres"]};
+  function bloco(tit,corpo){return corpo?'<section class="bl"><h2>'+tit+'</h2>'+corpo+'</section>':'';}
+  function par(a){return a.map(function(s){return '<p>'+s+'</p>';}).join("");}
+  function lids(per){return (per.lideres||[]).filter(function(l){return l.nome.charAt(0)!=="(";}).map(function(l){var d=l.reinado||l.mandato; return F.linkLider(l)+' <small>('+esc([l.tipo,l.reino,d].filter(Boolean).join(" · "))+')</small>';});}
+  function livro(s){var k=C.SLUG[s]; return k?'<a href="'+de+'.html?c='+k+'.1">'+esc(U.NOME[k])+'</a>':esc(s);}
+  // nomes listados na biblioteca que ainda não têm dados próprios
+  function porNomes(tipo,nomes){return (nomes||[]).map(function(n){var o=F.porNome(F.LISTAS[tipo],n); return o?F.link(tipo,o):esc(n)+' <small>(ainda sem ficha)</small>';});}
+
+  var cat=TIPOS[t]?TIPOS[t][2]:"era", onde=p?'&c='+p.livro+'.'+p.cap:'';
+  // líderes: a linha de líderes é por era; os seculares ficam na linha dos períodos seculares
+  var marca=x?x.id:"";
+  if(x&&t==="lider"){var re=x.registros.filter(function(r){return r.tipoPer==="era";})[0]; cat=re?"lideres":"secular"; marca=(re||x.registros[0]).periodo.id;}
+  var volta=(p?'<a href="'+de+'.html?c='+p.livro+'.'+p.cap+'">← '+esc(U.NOME[p.livro]+" "+p.cap)+'</a>':'<a href="'+de+'.html">← Bíblia</a>');
+  $("volta").innerHTML=volta+'<a href="linha-do-tempo.html?cat='+cat+onde+'&de='+de+(marca?'&f='+marca:'')+'">⏳ Ver na linha do tempo</a>';
+  if(!x){$("ficha").innerHTML='<p class="vazio">Ficha não encontrada.</p>'; return;}
+
+  document.title=x.nome+" · Ficha"; $("h1").textContent=TIPOS[t][0]+" "+x.nome; $("sub").textContent=TIPOS[t][1];
+  var h="";
+  if(t!=="lider"){
+    h+=bloco("📅 Datas",esc(x.inicio+" - "+x.fim));
+    h+=bloco("📝 Descrição",x.descricao?esc(x.descricao):'');
+  }
+  if(t==="era"){
+    h+=bloco("👑 Líderes",par(lids(x)));
+    h+=bloco("📖 Livros ligados a esta era",x.livros.map(livro).join(", "));
+    h+=bloco("⏳ Períodos seculares ligados",par(window.buscarPeriodoSecularPorPeriodoBiblico(x.nome).map(function(s){return F.link("secular",s);})));
+    h+=bloco("🏰 Período da humanidade",par(F.IDADES.filter(function(i){return i.periodosBiblicos.indexOf(x.nome)>=0;}).map(function(i){return F.link("humanidade",i);})));
+  }
+  if(t==="secular"){
+    h+=bloco("👑 Líderes",par(lids(x)));
+    h+=bloco("📜 Eras bíblicas ligadas",par(porNomes("era",x.periodoBiblico)));
+    h+=bloco("🏰 Período da humanidade",par(F.IDADES.filter(function(i){return i.periodosSeculares.indexOf(x.nome)>=0;}).map(function(i){return F.link("humanidade",i);})));
+  }
+  if(t==="humanidade"){
+    h+=bloco("📜 Eras bíblicas",par(porNomes("era",x.periodosBiblicos)));
+    h+=bloco("⏳ Períodos seculares",par(porNomes("secular",x.periodosSeculares)));
+  }
+  if(t==="lider"){
+    h+=bloco("🗂️ Registros nas bibliotecas",par(x.registros.map(function(r){
+      return F.link(r.tipoPer,r.periodo)+' <small>('+(r.tipoPer==="era"?"era bíblica":"período secular")+', '+esc(r.periodo.inicio+" - "+r.periodo.fim)+')</small>'+(r.papel?'<br>Tipo: '+esc(r.papel):'')+(r.reino?'<br>Reino: '+esc(r.reino):'')+(r.datas?'<br>'+r.rotulo+': '+esc(r.datas):'');}))+(x.registros.length>1?'<p><small>⚠️ Registros reunidos por terem o mesmo nome. Conferir.</small></p>':''));
+    var outro=F.LIDERES.filter(function(o){return o!==x&&o.nome===x.nome;});
+    h+=bloco("👥 Mesmo nome, ficha separada",par(outro.map(function(o){return F.link("lider",o)+' <small>('+esc(o.registros.map(function(r){return r.periodo.nome;}).join(", "))+')</small>';})));
+    // eventos: só nos livros das eras bíblicas do líder, para reduzir confusão entre homônimos
+    var sig=[]; x.registros.forEach(function(r){if(r.tipoPer==="era") sig=sig.concat(r.periodo.livros);});
+    var ev=C.EVENTOS.filter(function(e){return sig.indexOf(C.sigla(e.livro))>=0&&e.personagens.indexOf(x.nome)>=0;});
+    h+=bloco("🌟 Eventos que citam este nome ("+ev.length+")",ev.length?'<p><small>Só nos livros das eras acima. A busca é pelo nome escrito igual; pode haver homônimos.</small></p>'+par(ev.map(function(e){return '<a href="'+de+'.html?c='+e.livro+'.'+e.cap+'">'+esc(e.titulo)+'</a> <small>('+esc(C.refTxt(e))+')</small>';})):'');
+  }
+  var notas=((window.fichasNotas||{})[t+":"+x.id]||[]).filter(function(n){return n.texto&&n.fonte;});
+  h+=bloco("📚 Mais sobre",notas.length?par(notas.map(function(n){return esc(n.texto)+'<br><small>Fonte: '+esc(n.fonte)+'</small>';})):'<p class="vazio">📝 A pesquisar.</p>');
+  $("ficha").innerHTML=h;
+  var l=F.LISTAS[t]; if(t==="secular") l=l.slice().sort(function(a,b){return window.cronologiaBiblica.anoParaNumero(a.inicio)-window.cronologiaBiblica.anoParaNumero(b.inicio);});
+  var i=l.indexOf(x);
+  function bt(o,r){return o?'<a class="btn sec" href="'+esc(F.link(t,o).match(/href="([^"]+)"/)[1].replace(/&amp;/g,"&"))+'">'+r+'<small>'+esc(o.nome)+'</small></a>':'';}
+  $("pn").innerHTML=bt(l[i-1],"‹ Anterior")+bt(l[i+1],"Próx. ›");
+})();
+</script>
+</body>
+</html>

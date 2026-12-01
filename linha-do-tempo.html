@@ -40,10 +40,11 @@ nav.cats a.on{background:var(--roxo);color:#fff}
 <script src="biblioteca/locais-biblicos.js"></script>
 <script src="biblioteca/filmes-biblicos.js"></script>
 <script src="biblioteca/imagens-biblicas.js"></script>
+<script src="biblioteca/fichas.js"></script>
 <script src="biblioteca/cabecalho-biblia.js"></script>
 <script>
 (function(){
-  var U=window.RefUtil, C=window.CabBiblia, esc=U.esc, $=function(i){return document.getElementById(i);};
+  var FI=window.Fichas, U=window.RefUtil, C=window.CabBiblia, esc=U.esc, $=function(i){return document.getElementById(i);};
   var q=new URLSearchParams(location.search), cat=q.get("cat")||"eventos", de=q.get("de")==="biblia-pessoal"?"biblia-pessoal":"biblia";
   var p=C.daUrl()||{livro:"mt",cap:5}, v=+q.get("v")||null, quem=q.get("p")||"";
   var CATS=[["eventos","🌟 Eventos"],["titulos","📑 Títulos"],["data","📅 Data"],["era","📜 Era"],["lideres","👑 Líderes"],["classificacao","📚 Classificação"],["secular","⏳ Secular"],["humanidade","🏰 Humanidade"],["locais","🚩 Locais"],["personagens","👤 Personagens"],["filmes","🎬 Filmes"]];
@@ -52,7 +53,7 @@ nav.cats a.on{background:var(--roxo);color:#fff}
   var BIBLICA="Na ordem dos livros da Bíblia (não é uma cronologia datada).";
 
   function ref(l,c,txt){return '<a href="'+de+'.html?c='+l+'.'+c+'">'+esc(txt||U.NOME[l]+" "+c)+'</a>';}
-  function no(corpo,aqui){return '<div class="no'+(aqui?' aqui':'')+'">'+corpo+'</div>';}
+  function no(corpo,aqui,id){return '<div class="no'+(aqui?' aqui':'')+'"'+(id?' data-f="'+id+'"':'')+'>'+corpo+'</div>';}
   function eixo(a){return '<div class="eixo">'+a.join("")+'</div>';}
   function grupo(t){return '<h2 class="grupo">'+t+'</h2>';}
   function livrosDe(siglas){return siglas.map(function(s){var k=C.SLUG[s]; return k?(k===p.livro?'<b>📍 '+ref(k,1,U.NOME[k])+'</b>':ref(k,1,U.NOME[k])):esc(s);}).join(", ");}
@@ -64,8 +65,8 @@ nav.cats a.on{background:var(--roxo);color:#fff}
   }
   function evento(x){return '<h3>'+esc(x.titulo)+'</h3>'+ref(x.livro,x.cap,C.refTxt(x))+(x.personagens&&x.personagens.length?'<br><small>👤 '+x.personagens.map(function(n){return '<a href="?cat=personagens&c='+p.livro+'.'+p.cap+'&de='+de+'&p='+encodeURIComponent(n)+'">'+esc(n)+'</a>';}).join(", ")+'</small>':'')+(x.fora?'<br><small>⚠️ fora da linha tradicional: '+esc(x.fora)+'</small>':'');}
   function aquiRef(x){return C.cobre(x,p.livro,p.cap,v);}
-  function periodos(lista,atuais,extra){return eixo(lista.map(function(e){return no('<h3>'+esc(e.nome)+'</h3><small>'+esc(e.inicio+" - "+e.fim)+'</small>'+(e.descricao?'<br>'+esc(e.descricao):'')+(extra?extra(e):''),atuais.indexOf(e)>=0);}));}
-  function lideres(e){return e.lideres&&e.lideres.length?'<br>👑 '+e.lideres.map(function(l){var t=l.reinado||l.mandato; return esc(l.nome)+(t?' <small>('+esc(t)+')</small>':'');}).join(", "):'';}
+  function periodos(tipo,lista,atuais,extra){return eixo(lista.map(function(e){return no('<h3>'+FI.link(tipo,e)+' ›</h3><small>'+esc(e.inicio+" - "+e.fim)+'</small>'+(e.descricao?'<br>'+esc(e.descricao):'')+(extra?extra(e):''),atuais.indexOf(e)>=0,e.id);}));}
+  function lideres(e){return e.lideres&&e.lideres.length?'<br>👑 '+e.lideres.map(function(l){var t=l.reinado||l.mandato; return FI.linkLider(l)+(t?' <small>('+esc(t)+')</small>':'');}).join(", "):'';}
   function vals(o){return Object.keys(o).map(function(k){return o[k];});}
   var ordenaAno=function(a){return a.slice().sort(function(x,y){return CR.anoParaNumero(x.inicio)-CR.anoParaNumero(y.inicio);});};
   var porData=C.livros.filter(C.dataDoLivro).sort(function(a,b){return C.dataDoLivro(a).num-C.dataDoLivro(b).num||C.ORD[a]-C.ORD[b];});
@@ -74,10 +75,10 @@ nav.cats a.on{background:var(--roxo);color:#fff}
     eventos:function(){return [BIBLICA,porLivro(C.EVENTOS,evento,aquiRef)];},
     titulos:function(){return [BIBLICA,porLivro(C.TITULOS,evento,aquiRef)];},
     data:function(){return ["🔮 Datas estimadas: os livros de cada era são distribuídos em partes iguais dentro dela. Servem de posição aproximada, não são a data de cada livro.",eixo(porData.map(function(k){return no('<h3>'+esc(C.dataDoLivro(k).texto)+' 🔮</h3>'+ref(k,1,U.NOME[k]),k===p.livro);}))];},
-    era:function(){return ["Eras bíblicas em ordem.",periodos(vals(window.periodosBiblicos),eras,function(e){return e.livros.length?'<br>📖 '+livrosDe(e.livros):'';})];},
-    lideres:function(){return ["Líderes de cada era bíblica.",periodos(vals(window.periodosBiblicos),eras,lideres)];},
-    secular:function(){return ["Períodos seculares em ordem de início.",periodos(ordenaAno(vals(window.periodosSeculares)),C.secularesDasEras(eras),lideres)];},
-    humanidade:function(){return ["Períodos da humanidade.",periodos(vals(window.periodosHumanidade),C.idadesDasEras(eras),function(h){return '<br><small>Eras: '+esc(h.periodosBiblicos.join(", "))+'</small>';})];},
+    era:function(){return ["Eras bíblicas em ordem.",periodos("era",vals(window.periodosBiblicos),eras,function(e){return e.livros.length?'<br>📖 '+livrosDe(e.livros):'';})];},
+    lideres:function(){return ["Líderes de cada era bíblica. Toque num nome para abrir a ficha. Os líderes seculares estão na linha ⏳ Secular.",periodos("era",vals(window.periodosBiblicos),eras,lideres)];},
+    secular:function(){return ["Períodos seculares em ordem de início.",periodos("secular",ordenaAno(vals(window.periodosSeculares)),C.secularesDasEras(eras),lideres)];},
+    humanidade:function(){return ["Períodos da humanidade.",periodos("humanidade",vals(window.periodosHumanidade),C.idadesDasEras(eras),function(h){return '<br><small>Eras: '+h.periodosBiblicos.map(function(n){return FI.link("era",FI.porNome(FI.ERAS,n),n);}).join(", ")+'</small><br><small>Períodos seculares: '+h.periodosSeculares.map(function(n){return FI.link("secular",FI.porNome(FI.SEC,n),n);}).join(", ")+'</small>';})];},
     classificacao:function(){var g={},ordem=[]; porData.forEach(function(k){var c=C.classe(k); if(!g[c]){g[c]=[];ordem.push(c);} g[c].push(C.sigla(k));});
       return ["Classificações na ordem em que aparecem pela data estimada 🔮.",eixo(ordem.map(function(c){return no('<h3>'+esc(c||"Sem classificação")+'</h3>📖 '+livrosDe(g[c]),c===C.classe(p.livro));}))];},
     locais:function(){return ["Locais na ordem da primeira citação cadastrada. 🔮 = referência inferida. Nem todo local da biblioteca tem referência.",eixo(C.locais().map(function(o){return no('<h3>'+esc(o.nome)+'</h3><small>'+esc(o.tipo)+'</small><br>'+o.refs.map(function(r){return ref(r.livro,r.cap,U.rotulo(r))+(r.inferida?' 🔮':'');}).join(" · "),o.refs.some(function(r){return r.livro===p.livro&&r.cap===p.cap&&(!v||r.vs.indexOf(v)>=0);}));}))];},
@@ -95,7 +96,7 @@ nav.cats a.on{background:var(--roxo);color:#fff}
   var r=F[cat](); $("sub").textContent="Você está em "+aqui+" (destacado em amarelo)."; $("linha").innerHTML='<p><small>'+r[0]+'</small></p>'+r[1];
   $("volta").innerHTML='<a href="'+de+'.html?c='+p.livro+'.'+p.cap+'">← Voltar para '+esc(aqui)+'</a>';
   $("cats").innerHTML=CATS.map(function(c){return '<a href="?cat='+c[0]+'&c='+p.livro+'.'+p.cap+(v?'&v='+v:'')+'&de='+de+'"'+(c[0]===cat?' class="on"':'')+'>'+c[1]+'</a>';}).join("");
-  function vaiAqui(){var e=document.querySelector(".no.aqui"); if(e) e.scrollIntoView({block:"center"});}
+  function vaiAqui(){var f=q.get("f"), e=(f&&document.querySelector('.no[data-f="'+f.replace(/[^a-z0-9-]/g,"")+'"]'))||document.querySelector(".no.aqui"); if(e) e.scrollIntoView({block:"center"});}
   $("aqui").onclick=function(){$("filtro").value="";filtra();vaiAqui();};
   if(!document.querySelector(".no.aqui")){$("aqui").style.display="none"; $("sub").textContent="Você está em "+aqui+" (sem item correspondente nesta linha).";}
   function filtra(){var t=U.norm($("filtro").value);

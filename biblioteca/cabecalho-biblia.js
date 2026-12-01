@@ -63,25 +63,26 @@
     var aberto=el.aberto||(el.aberto=lembrado());
     function tl(cat,extra){return '<a class="tl" href="linha-do-tempo.html?cat='+cat+'&c='+l+'.'+c+(v?'&v='+v:'')+'&de='+origem+(extra||'')+'" title="Linha do tempo">⏳ linha</a>';}
     function linha(icone,nome,valor,cat){return '<div class="cl"><div class="cr">'+icone+' '+nome+'</div><div class="cv">'+(valor||'<span class="nada">sem dado na biblioteca</span>')+'</div>'+tl(cat)+'</div>';}
-    function datas(p){return esc(p.nome)+' <small>('+esc(p.inicio+" - "+p.fim)+')</small>';}
+    var F=window.Fichas, volta="&c="+l+"."+c+"&de="+origem;
+    function datas(t,p){return F.link(t,p,null,volta)+' <small>('+esc(p.inicio+" - "+p.fim)+')</small>';}
     function item(x,rot,evento){
       if(!x) return '<div class="seq"><b>'+rot+'</b><span class="nada">—</span></div>';
       return '<div class="seq'+(rot.indexOf("Atual")>=0?' agora':'')+'"><b>'+rot+'</b><span><a href="#" data-go="'+x.livro+'|'+x.cap+'|'+(x.vi||'')+'">'+esc(x.titulo)+'</a> <small>('+esc(refTxt(x))+')</small>'+(evento&&x.personagens.length?'<br><small>👤 '+esc(x.personagens.join(", "))+'</small>':'')+(x.fora?'<br><small class="fora">⚠️ fora da linha tradicional: '+esc(x.fora)+'</small>':'')+'</span></div>';
     }
     function trio(r,evento){return item(r.antes,"⏪ Anterior",evento)+(r.atual.length?r.atual.map(function(x){return item(x,"⏺️ Atual",evento);}).join(""):item(null,"⏺️ Atual"))+item(r.depois,"⏩ Próx.",evento);}
     function bloco(id,titulo,cat,corpo){var on=aberto[id]===undefined?id==="ev":aberto[id]; return '<details data-d="'+id+'"'+(on?' open':'')+'><summary>'+titulo+'</summary>'+corpo+'<div class="rodape">'+tl(cat)+'</div></details>';}
-    var lid=eras.map(function(e){return '<div><small>'+esc(e.nome)+':</small> '+e.lideres.map(function(x){return esc(x.nome);}).join(", ")+'</div>';}).join("");
+    var lid=eras.map(function(e){return '<div><small>'+esc(e.nome)+':</small> '+e.lideres.map(function(x){return x.nome.charAt(0)==="("?esc(x.nome):F.linkLider(x,null,volta);}).join(", ")+'</div>';}).join("");
     var pers=uniq([].concat.apply([],ev.atual.map(function(x){return x.personagens;})));
     var h='<div class="cab-ref">📖 '+esc(U.NOME[l]+" "+c+(v?"."+v:""))+'</div>';
     h+=bloco("ev","🌟 Eventos","eventos",trio(ev,true));
     h+=bloco("ti","📑 Títulos de seção","titulos",trio(ti,false));
     var d='';
     d+=linha("📅","Data",dt?esc(dt.texto)+' <small>🔮 estimativa pela posição do livro na era</small>':'',"data");
-    d+=linha("📜","Era",eras.map(datas).join("<br>"),"era");
+    d+=linha("📜","Era",eras.map(function(e){return datas("era",e);}).join("<br>"),"era");
     d+=linha("👑","Líderes da era",lid,"lideres");
     d+=linha("📚","Classificação",esc(cl),"classificacao");
-    d+=linha("⏳","Período secular",sec.map(datas).join("<br>"),"secular");
-    d+=linha("🏰","Período da humanidade",ida.map(datas).join("<br>"),"humanidade");
+    d+=linha("⏳","Período secular",sec.map(function(e){return datas("secular",e);}).join("<br>"),"secular");
+    d+=linha("🏰","Período da humanidade",ida.map(function(e){return datas("humanidade",e);}).join("<br>"),"humanidade");
     d+=linha("🚩","Locais",loc.map(function(o){return '<span class="chip">'+esc(o.local.nome)+' <small>('+esc(o.local.tipo)+(o.inferida?' 🔮':'')+')</small></span>';}).join(""),"locais");
     d+=linha("👤","Personagens",pers.map(function(p){return '<a class="chip" href="linha-do-tempo.html?cat=personagens&c='+l+'.'+c+'&de='+origem+'&p='+encodeURIComponent(p)+'">'+esc(p)+'</a>';}).join(""),"personagens");
     d+=linha("🎬","Filmes",fil.map(function(f){return '<div>'+esc(f.titulo)+(f.ano?' <small>('+f.ano+')</small>':'')+(f.links||[]).filter(function(k){return linkValido(k.url);}).map(function(k){return ' <a href="'+esc(k.url)+'" target="_blank">'+esc(k.plataforma)+'</a>';}).join("")+'</div>';}).join(""),"filmes");
