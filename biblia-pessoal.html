@@ -45,7 +45,8 @@
   <h2>Capítulos que já têm anotações</h2>
   <div class="idx" id="indice"></div>
 </main>
-<script src="biblioteca/biblia-almeida.js"></script>
+<script src="https://diretorio-biblia.oracaobomdiajesus.workers.dev/biblia.js"></script>
+<script src="biblioteca/biblia-central.js"></script>
 <script src="biblioteca/ref-util.js"></script>
 <script src="biblioteca/legendas-estudo.js"></script>
 <script src="biblioteca/anotacoes.js"></script>
@@ -79,7 +80,16 @@
   $("livro").innerHTML=livros.map(function(k){return '<option value="'+k+'">'+esc(U.NOME[k])+'</option>';}).join("");
   var cur={livro:"mt",cap:5}, sel={};
   function preencheCap(){ var n=BIB[cur.livro].length; $("cap").innerHTML=Array.from({length:n},function(_,i){var c=i+1,t=CAPS[cur.livro+"|"+c];return '<option value="'+c+'">'+c+(t?' 📌':'')+'</option>';}).join(""); $("cap").value=cur.cap; }
+  // o texto vem da Bíblia central: baixa o capítulo e só então desenha
   function desenha(){
+    var l=cur.livro, c=cur.cap;
+    $("livro").value=l; preencheCap();
+    if(window.BibliaCentral.carregado(l,c)){ desenhaJa(); return Promise.resolve(); }
+    $("tit").textContent=U.NOME[l]+" "+c; $("texto").innerHTML='<span class="vazio">Carregando…</span>';
+    return window.BibliaCentral.carregar(l,c).then(function(){ if(cur.livro===l&&cur.cap===c) desenhaJa(); },
+      function(){ $("texto").innerHTML='<span class="vazio">Não consegui baixar o texto da Bíblia central. Verifique a internet e tente de novo.</span>'; });
+  }
+  function desenhaJa(){
     $("livro").value=cur.livro; preencheCap();
     var ver=BIB[cur.livro][cur.cap-1]; $("tit").textContent=U.NOME[cur.livro]+" "+cur.cap;
     var ck=cur.livro+"|"+cur.cap;
@@ -94,7 +104,7 @@
     var vs=Object.keys(sel).filter(function(k){return sel[k]&&k.indexOf(cur.livro+"|"+cur.cap+"|")===0;}).map(function(k){return +k.split("|")[2];}).sort(function(a,b){return a-b;});
     window.CabBiblia.render($("cab"),cur.livro,cur.cap,vs[0]||null,"biblia-pessoal");
   }
-  function vai(l,c,v){ cur={livro:l,cap:c}; sel={}; desenha(); var el=v?document.querySelector('.v[data-v="'+v+'"]'):$("tit"); if(el) el.scrollIntoView({block:v?"center":"start"}); }
+  function vai(l,c,v){ cur={livro:l,cap:c}; sel={}; desenha().then(function(){ var el=v?document.querySelector('.v[data-v="'+v+'"]'):$("tit"); if(el) el.scrollIntoView({block:v?"center":"start"}); }); }
   $("cab").addEventListener("click",function(e){var a=e.target.closest("[data-go]"); if(!a) return; e.preventDefault(); var p=a.dataset.go.split("|"); vai(p[0],+p[1],+p[2]||null);});
   function rastro(r){return [["#CURSO",r.curso],["#LIVRO",r.livro],["#ANO",r.ano],["#TRIMESTRE",r.trimestre],["#LICAO",r.licao],["#PAGINA",r.pagina]].filter(function(x){return x[1]!==undefined&&x[1]!=="";}).map(function(x){return '<span class="tg rast">'+esc(x[0]+" "+x[1])+'</span>';}).join("");}
   function meta(r){var h="",c=function(t,v){return v?'<div class="meta"><b>'+t+':</b> '+esc(v)+'</div>':"";};
@@ -130,7 +140,7 @@
   $("limpa").onclick=function(){sel={};desenha();};
   $("livro").onchange=function(){cur.livro=this.value;cur.cap=1;desenha();};
   $("cap").onchange=function(){cur.cap=+this.value;desenha();};
-  function ir(t){var x=U.lerRef(t); if(!x){$("msg").textContent="Não entendi essa referência. Use o formato Livro cap.vers, por exemplo Rm 8.28."; return;} $("msg").textContent=""; cur={livro:x.livro,cap:x.cap}; sel={}; x.vs.forEach(function(v){sel[x.livro+"|"+x.cap+"|"+v]=true;}); desenha(); var el=document.querySelector(".v.on"); if(el) el.scrollIntoView({block:"center"});}
+  function ir(t){var x=U.lerRef(t); if(!x){$("msg").textContent="Não entendi essa referência. Use o formato Livro cap.vers, por exemplo Rm 8.28."; return;} $("msg").textContent=""; cur={livro:x.livro,cap:x.cap}; sel={}; x.vs.forEach(function(v){sel[x.livro+"|"+x.cap+"|"+v]=true;}); desenha().then(function(){ var el=document.querySelector(".v.on"); if(el) el.scrollIntoView({block:"center"}); });}
   $("ir").addEventListener("keydown",function(e){if(e.key==="Enter")ir(this.value);});
   // índice de capítulos anotados
   $("indice").innerHTML=Object.keys(CAPS).sort(function(a,b){var A=a.split("|"),B=b.split("|");return livros.indexOf(A[0])-livros.indexOf(B[0])||A[1]-B[1];}).map(function(k){var p=k.split("|");return '<a href="#" data-c="'+k+'">'+esc(U.NOME[p[0]]+" "+p[1])+' · '+CAPS[k]+'</a>';}).join("")+(SEMREF?'<p class="meta">'+SEMREF+' anotação(ões) ainda sem referência (aguardando ref) não aparecem aqui.</p>':'');
