@@ -39,7 +39,7 @@ pre{margin:3px 0 0;background:#f6f3f9;border:1px solid var(--linha);border-radiu
 </header>
 <main>
   <nav class="topo"><a href="estudo.html">Ver página de estudo</a><a href="biblioteca.html">Biblioteca</a><a href="#marcacoes">Marcações das anotações</a><a href="#emojis">Emojis das lições</a></nav>
-  <input id="busca" type="search" placeholder="Buscar legenda (ex.: biblia, pergunta, ✝️)">
+  <input id="busca" type="search" placeholder="Buscar legenda (ex.: passagem, pergunta, ✝️)">
   <h2 id="marcacoes">Marcações das anotações de estudo</h2>
   <div id="lista"></div>
   <h2 id="emojis">Emojis das lições (dominical e teologia)</h2>
@@ -53,9 +53,9 @@ pre{margin:3px 0 0;background:#f6f3f9;border:1px solid var(--linha);border-radiu
   var L=window.legendasEstudo||[];
   function render(q){
     q=(q||"").trim().toLowerCase();
-    var itens=L.filter(function(l){return !q||(l.marca+" "+l.nome+" "+l.desc+" "+l.tipo).toLowerCase().indexOf(q)>-1;});
+    var itens=L.filter(function(l){return !q||(l.marca+" "+(l.apelidos||[]).join(" ")+" "+l.nome+" "+l.desc+" "+l.tipo).toLowerCase().indexOf(q)>-1;});
     document.getElementById("lista").innerHTML=itens.length?itens.map(function(l){
-      return '<div class="card" id="'+esc(l.id)+'"><div class="linha1"><span class="marca">'+esc(l.marca)+'</span><span class="nome">'+esc(l.emoji||"")+' '+esc(l.nome)+'</span><span class="pill">'+esc(l.tipo)+'</span><span class="pill uso">'+esc(l.status)+'</span></div>'+
+      return '<div class="card" id="'+esc(l.id)+'"><div class="linha1"><span class="marca">'+esc(l.marca)+'</span><span class="nome">'+esc(l.emoji||"")+' '+esc(l.nome)+'</span><span class="pill">'+esc(l.tipo)+'</span><span class="pill uso">'+esc(l.status)+'</span>'+(l.apelidos?'<span class="pill">também: '+esc(l.apelidos.join(", "))+'</span>':'')+'</div>'+
         '<p>'+esc(l.desc)+'</p><div class="rot">Como escrever</div><pre>'+esc(l.sintaxe)+'</pre><div class="rot">Exemplo</div><pre>'+esc(l.exemplo)+'</pre></div>';
     }).join(""):'<p class="vazio">Nenhuma legenda encontrada.</p>';
   }

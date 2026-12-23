@@ -1,8 +1,9 @@
 // ============================================================
 // LEGENDAS DO ESTUDO — fonte central
-// Cada marcação usada nas anotações de estudo (#DL, #?, #BIBLIA…)
+// Cada marcação usada nas anotações de estudo (#DL, #PERG, #PASS…)
 // é definida AQUI. A página legendas.html lista estas marcações e
 // estudo.html usa a mesma lista para reconhecer o que vem nas notas.
+// apelidos = siglas antigas, que continuam valendo nas notas já escritas.
 // Para criar uma legenda nova, é só acrescentar um item na lista.
 // ============================================================
 window.legendasEstudo = [
@@ -14,33 +15,45 @@ window.legendasEstudo = [
     tipo: "Seção",
     emoji: "💬",
     status: "em uso",
-    desc: "Abre uma sequência de perguntas e respostas. Tudo o que vem depois, até a próxima seção, faz parte do diálogo: cada #? é uma pergunta, e os blocos logo abaixo dela são a resposta.",
+    desc: "Abre uma sequência de perguntas e respostas. Tudo o que vem depois, até a próxima seção, faz parte do diálogo: cada #PERG é uma pergunta, e os blocos logo abaixo dela são a resposta.",
     sintaxe: "#DL",
-    exemplo: "#DL\n\n#? - PORQUE SOFREMOS?\n#BIBLIA\n..."
+    exemplo: "#DL\n\n#PERG - PORQUE SOFREMOS?\n#PASS\n..."
   },
   {
     id: "pergunta",
     forma: "coluna", campo: "pergunta", filtro: "lista",
-    marca: "#?",
+    marca: "#PERG",
     nome: "Pergunta",
     tipo: "Item do diálogo",
     emoji: "❓",
     status: "em uso",
-    desc: "Uma pergunta do diálogo. Escreve-se #? seguido de hífen e o texto da pergunta. Se não houver texto, #? marca uma DÚVIDA: tudo o que vem depois dela na linha (palavras, #RF, #PG) é o que você quer pesquisar ou entender. Os blocos que vêm depois dela (como #BIBLIA) respondem a essa pergunta, até aparecer a próxima #?.",
-    sintaxe: "#? - TEXTO DA PERGUNTA",
-    exemplo: "#? - O QUE FAZER DURANTE O SOFRIMENTO?"
+    desc: "Uma pergunta do diálogo. Escreve-se #PERG seguido de hífen e o texto da pergunta. Os blocos que vêm depois dela (como #PASS) respondem a essa pergunta, até aparecer a próxima #PERG. Nas notas antigas a pergunta aparece como #? seguido de hífen.",
+    sintaxe: "#PERG - TEXTO DA PERGUNTA",
+    exemplo: "#PERG - O QUE FAZER DURANTE O SOFRIMENTO?"
+  },
+  {
+    id: "duvida",
+    forma: "etiqueta",
+    marca: "#?",
+    nome: "Dúvida",
+    tipo: "Marca de linha",
+    emoji: "❔",
+    status: "em uso",
+    desc: "Marca uma dúvida: tudo o que vem depois dela na linha (palavras, #REF, #PG) é o que você quer pesquisar ou entender.",
+    sintaxe: "#? o que você quer pesquisar",
+    exemplo: "#? #PL: Ortodoxia  #PL: Ortopraxia"
   },
   {
     id: "biblia",
     forma: "etiqueta",
-    marca: "#BIBLIA",
-    nome: "Bíblia",
+    marca: "#PASS", apelidos: ["#BIBLIA"],
+    nome: "Passagem bíblica",
     tipo: "Bloco",
     emoji: "📖",
     status: "em uso",
     desc: "Bloco com um ou mais trechos bíblicos que respondem à pergunta. Cada trecho tem a referência numa linha (terminada em dois pontos) e o texto entre aspas na linha seguinte, com os números dos versículos dentro do texto.",
-    sintaxe: "#BIBLIA\n✝️ Livro cap.versículos:\n\"1 texto do versículo 1; 2 texto do versículo 2\"",
-    exemplo: "#BIBLIA\n✝️ 1 Pe 5.7:\n\"Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.\""
+    sintaxe: "#PASS\n✝️ Livro cap.versículos:\n\"1 texto do versículo 1; 2 texto do versículo 2\"",
+    exemplo: "#PASS\n✝️ 1 Pe 5.7:\n\"Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.\""
   },
   {
     id: "trecho",
@@ -49,7 +62,7 @@ window.legendasEstudo = [
     tipo: "Item do bloco",
     emoji: "✝️",
     status: "em uso",
-    desc: "Marca o início de cada trecho dentro de #BIBLIA. É o mesmo símbolo que já existe na legenda de emojis das lições. O símbolo é opcional na primeira linha: a página reconhece a referência mesmo sem ele.",
+    desc: "Marca o início de cada trecho dentro de #PASS. É o mesmo símbolo que já existe na legenda de emojis das lições. O símbolo é opcional na primeira linha: a página reconhece a referência mesmo sem ele.",
     sintaxe: "✝️ Livro cap.versículos:",
     exemplo: "✝️ Sl 40.1-3:"
     },
@@ -79,9 +92,9 @@ window.legendasEstudo = [
   },
   {
     id: "ref", forma: "coluna", campo: "ref", filtro: "ref",
-    marca: "#RF", apelidos: ["#REF"], nome: "Referência bíblica", tipo: "Coluna", emoji: "📖", status: "em teste",
+    marca: "#REF", apelidos: ["#RF"], nome: "Referência bíblica", tipo: "Coluna", emoji: "📖", status: "em teste",
     desc: "Referência bíblica da linha. Aceita sl91:1-3 ou Sl 91.1-3 e aparece como Salmos 91.1-3. O filtro é por livro, e ao tocar na referência o trecho abre.",
-    sintaxe: "#RF sl91:1-3", exemplo: "#RF sl91:1-3, fp4:6-7"
+    sintaxe: "#REF sl91:1-3", exemplo: "#REF sl91:1-3, fp4:6-7"
   },
   {
     id: "curso", forma: "coluna", campo: "curso", filtro: "lista", grupo: "rastreio",
@@ -92,7 +105,7 @@ window.legendasEstudo = [
   {
     id: "livro", forma: "coluna", campo: "livro", filtro: "lista", grupo: "rastreio",
     marca: "#LIVRO", nome: "Livro / revista", tipo: "Coluna (rastreio)", emoji: "📘", status: "em teste",
-    desc: "O livro ou a revista do curso (por exemplo a revista Jovens do 4º trimestre de 2026, ou o Livro 8 da Teologia). Não confundir com o livro da Bíblia, que fica dentro do #RF.",
+    desc: "O livro ou a revista do curso (por exemplo a revista Jovens do 4º trimestre de 2026, ou o Livro 8 da Teologia). Não confundir com o livro da Bíblia, que fica dentro do #REF.",
     sintaxe: "#LIVRO Jovens 4T2026", exemplo: "#LIVRO Jovens 4T2026"
   },
   {
