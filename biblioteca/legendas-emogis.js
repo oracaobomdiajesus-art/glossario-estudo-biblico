@@ -35,7 +35,7 @@ const legendas = [
   ["📖", "Bíblia - referência bíblica"],
   ["⏳", "Era Bíblica - período histórico da narrativa"],
   ["📚", "Período do Livro na Bíblia"],
-  ["⏰", "Período Local - período histórico da região"],
+  ["🕰️", "Período Local - período histórico da região"],
   ["🏰", "Período da Humanidade - era histórica mundial"],
   
   // ===== MAPAS =====

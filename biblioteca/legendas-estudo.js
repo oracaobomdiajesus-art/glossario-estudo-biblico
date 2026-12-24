@@ -13,7 +13,7 @@ window.legendasEstudo = [
     marca: "#DL",
     nome: "Diálogos (#DL)", apelidos: ["#DIALOGOS"],
     tipo: "Seção",
-    emoji: "💬",
+    emoji: "🗨️",
     status: "em uso",
     desc: "Abre uma sequência de perguntas e respostas. Tudo o que vem depois, até a próxima seção, faz parte do diálogo: cada #PERG é uma pergunta, e os blocos logo abaixo dela são a resposta.",
     sintaxe: "#DL",
@@ -49,7 +49,7 @@ window.legendasEstudo = [
     marca: "#PASS", apelidos: ["#BIBLIA"],
     nome: "Passagem bíblica",
     tipo: "Bloco",
-    emoji: "📖",
+    emoji: "✝️",
     status: "em uso",
     desc: "Bloco com um ou mais trechos bíblicos que respondem à pergunta. Cada trecho tem a referência numa linha (terminada em dois pontos) e o texto entre aspas na linha seguinte, com os números dos versículos dentro do texto.",
     sintaxe: "#PASS\n✝️ Livro cap.versículos:\n\"1 texto do versículo 1; 2 texto do versículo 2\"",
@@ -80,7 +80,7 @@ window.legendasEstudo = [
   },
   {
     id: "chave", forma: "coluna", campo: "chave", filtro: "texto",
-    marca: "#CHAVE", nome: "Frase-chave", tipo: "Coluna", emoji: "🔑", status: "em teste",
+    marca: "#CHAVE", nome: "Frase-chave", tipo: "Coluna", emoji: "💎", status: "em teste",
     desc: "A frase-chave por extenso. O filtro é por busca de palavra dentro da frase.",
     sintaxe: "#CHAVE frase por extenso", exemplo: "#CHAVE Frase-chave de exemplo"
   },
@@ -98,19 +98,19 @@ window.legendasEstudo = [
   },
   {
     id: "curso", forma: "coluna", campo: "curso", filtro: "lista", grupo: "rastreio",
-    marca: "#CURSO", nome: "Curso", tipo: "Coluna (rastreio)", emoji: "🎓", status: "em teste",
+    marca: "#CURSO", nome: "Curso", tipo: "Coluna (rastreio)", emoji: "🏫", status: "em teste",
     desc: "De qual curso vem a anotação (Escola Dominical, Teologia…). Faz parte do rastreamento: diz de onde a anotação saiu.",
     sintaxe: "#CURSO Escola Dominical", exemplo: "#CURSO Escola Dominical"
   },
   {
     id: "livro", forma: "coluna", campo: "livro", filtro: "lista", grupo: "rastreio",
-    marca: "#LIVRO", nome: "Livro / revista", tipo: "Coluna (rastreio)", emoji: "📘", status: "em teste",
+    marca: "#LIVRO", nome: "Livro / revista", tipo: "Coluna (rastreio)", emoji: "📕", status: "em teste",
     desc: "O livro ou a revista do curso (por exemplo a revista Jovens do 4º trimestre de 2026, ou o Livro 8 da Teologia). Não confundir com o livro da Bíblia, que fica dentro do #REF.",
     sintaxe: "#LIVRO Jovens 4T2026", exemplo: "#LIVRO Jovens 4T2026"
   },
   {
     id: "licao", forma: "coluna", campo: "licao", filtro: "lista", grupo: "rastreio",
-    marca: "#LICAO", nome: "Lição", tipo: "Coluna (rastreio)", emoji: "📝", status: "em teste",
+    marca: "#LICAO", nome: "Lição", tipo: "Coluna (rastreio)", emoji: "🎒", status: "em teste",
     desc: "Número da lição dentro do livro ou da revista.",
     sintaxe: "#LICAO 9", exemplo: "#LICAO 9"
   },
@@ -134,7 +134,7 @@ window.legendasEstudo = [
   },
   {
     id: "task", forma: "coluna", campo: "task", filtro: "texto",
-    marca: "#TASK", nome: "Tarefa", tipo: "Coluna", emoji: "✅", status: "em teste",
+    marca: "#TASK", nome: "Tarefa", tipo: "Coluna", emoji: "☑️", status: "em teste",
     desc: "Uma tarefa a fazer ligada à anotação (por exemplo, completar uma referência ou revisar um texto). O conteúdo é a própria tarefa, por extenso.",
     sintaxe: "#TASK texto da tarefa", exemplo: "#TASK Informar a página da revista"
   },
@@ -146,19 +146,19 @@ window.legendasEstudo = [
   },
   {
     id: "df", forma: "coluna", campo: "df", filtro: "texto",
-    marca: "#DF", nome: "Definição", tipo: "Coluna", emoji: "📚", status: "em teste",
+    marca: "#DF", nome: "Definição", tipo: "Coluna", emoji: "📗", status: "em teste",
     desc: "Definição de um termo ou conceito, por extenso. O filtro busca por palavra dentro da definição.",
     sintaxe: "#DF termo: definição", exemplo: "#DF Tribulação: aflição que pressiona o crente"
   },
   {
     id: "respcent", forma: "coluna", campo: "respcent", filtro: "texto",
-    marca: "#RESPCENT", nome: "Resposta central", tipo: "Coluna", emoji: "🎯", status: "em teste",
+    marca: "#RESPCENT", nome: "Resposta central", tipo: "Coluna", emoji: "🔆", status: "em teste",
     desc: "A resposta central da lição: é a resposta para o título da lição, escrita por extenso. Em geral há uma por lição.",
     sintaxe: "#RESPCENT resposta ao título da lição", exemplo: "#RESPCENT Resposta central de exemplo"
   },
   {
     id: "palavra", forma: "coluna", campo: "palavra", filtro: "lista",
-    marca: "#PL", nome: "Palavra", tipo: "Coluna", emoji: "🔤", status: "em teste",
+    marca: "#PL", nome: "Palavra", tipo: "Coluna", emoji: "🅰️", status: "em teste",
     desc: "Palavra cujo significado você quer pesquisar (por exemplo Ortodoxia, Cosmopolita, Escribas). Quando a linha começa com #?, todas as palavras depois dela são dúvida, com ou sem #PL. O significado depois entra em #DF. O filtro é por lista de palavras.",
     sintaxe: "#PL: palavra", exemplo: "#PL: Ortodoxia  #PL: Ortopraxia"
   },
